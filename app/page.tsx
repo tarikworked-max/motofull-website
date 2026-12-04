@@ -3,11 +3,7 @@ import { marketFromCountry } from "@/lib/pricing";
 import { getLivePricing } from "@/lib/livePricing";
 import { DemoProvider } from "@/components/demo-modal";
 import { Navbar } from "@/components/navbar";
-import { Hero } from "@/components/hero";
-import { Problem, Solution } from "@/components/problem-solution";
-import { Features } from "@/components/features";
-import { AISection, DashboardShowcase } from "@/components/showcase-ai";
-import { BeforeAfter, Workflow } from "@/components/workflow-stats";
+import { Audience, FeatureGridV3, HeroV3, MobileV3, ProductTourV3, RoadSteps } from "@/components/site-v3";
 import { FAQ, Pricing } from "@/components/social";
 import { Trust } from "@/components/trust";
 import { Contact, Footer, StickyCTA } from "@/components/contact-footer";
@@ -37,19 +33,13 @@ export default async function Home() {
       <ScrollProgress />
       <Navbar />
       <main>
-        <Hero offerBadge={live.campaign ? (live.campaign.badge.en || live.campaign.badge.tr) : null} />
-        <Problem />
-        <Solution />
-        <Features />
-        <DashboardShowcase />
-        <AISection />
-        <Workflow />
-        <BeforeAfter />
-        {/* KURGUSAL REFERANSLAR KALDIRILDI.
-            Uydurma isimli 15 "musteri gorusu" vardi; "Demo Example"
-            etiketi tasisalar bile ziyaretcide dolandiricilik hissi
-            yaratiyordu. Yerine dogrulanabilir sirket gercekleri ve
-            acik bir "ne iddia ETMIYORUZ" bolumu geldi. */}
+        <HeroV3 offerBadge={live.campaign ? (live.campaign.badge.en || live.campaign.badge.tr) : null} />
+        <Audience />
+        <ProductTourV3 />
+        <FeatureGridV3 />
+        <MobileV3 />
+        <RoadSteps />
+        {/* Sahte referans yok: Trust yalnızca doğrulanabilir şirket gerçeklerini gösterir. */}
         <Trust />
         <Pricing market={market} live={live} />
         <FAQ />

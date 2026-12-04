@@ -216,7 +216,7 @@ const footerCols = [
     title: "Product",
     links: [
       { label: "Features", href: "/#ozellikler" },
-      { label: "AI diagnosis", href: "/#ai" },
+      { label: "Mobile app", href: "/#mobil" },
       { label: "The panel", href: "/#panel" },
       { label: "How it works", href: "/#surec" },
       { label: "Plans", href: "/#fiyatlar" },

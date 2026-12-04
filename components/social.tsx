@@ -66,11 +66,16 @@ export function Pricing({ market = "EU", live }: { market?: Market; live?: LiveP
           eyebrow="Plans"
           title={
             <>
-              A plan for <span className="text-gradient">every workshop size</span>
+              One subscription. <span className="text-gradient">Everything included.</span>
             </>
           }
-          subtitle={`Start with a free ${trialDays}-day demo — no card required.`}
+          subtitle={`Work orders, OBD diagnosis, inventory, bookings and a mobile app in one subscription — no separate tools to pay for. Start with a free ${trialDays}-day demo, no card required.`}
         />
+        {/* Onaylı ifade (Ara 2026). Mutlak "en ucuz" iddiası YOK —
+            rakip karşılaştırmasıyla desteklenmeden yazılmaz. */}
+        <p className="mx-auto mt-4 max-w-2xl text-center text-sm font-medium text-accent">
+          Found this scope for less? Tell us.
+        </p>
 
         {/* Kampanya rozeti. Sunucu kampanyayi YALNIZCA gecerliyse
             gonderir (tarih penceresi ve kapsam orada kontrol edildi),

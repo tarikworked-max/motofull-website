@@ -12,7 +12,7 @@ import { company } from "@/lib/company";
 const links = [
   { href: "#ozellikler", label: "Features" },
   { href: "#panel", label: "The panel" },
-  { href: "#ai", label: "AI Diagnosis" },
+  { href: "#mobil", label: "Mobile app" },
   { href: "#surec", label: "How it works" },
   /* Guven bolumu menude: "gercek bir sirket miyiz" sorusu ziyaretcinin
      aklina fiyati gormeden once geliyor, cevabi da menuden ulasilabilir

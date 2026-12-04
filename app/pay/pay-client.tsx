@@ -35,7 +35,7 @@ export default function PayClient() {
           if (e?.name === 'checkout.completed') {
             window.location.assign(`${PANEL}/abonelik/sonuc?durum=isleniyor&ptxn=${encodeURIComponent(txn)}`);
           } else if (e?.name === 'checkout.closed') {
-            window.location.assign(`${PANEL}/abonelik`);
+            window.location.assign(`${PANEL}/subscription`);
           }
         },
       });
@@ -56,7 +56,7 @@ export default function PayClient() {
             : 'Payments are processed by Paddle.com, our Merchant of Record. Your card details never reach MotoFull.'}
       </p>
       <p className="mt-8 text-sm">
-        <a href={`${PANEL}/abonelik`} className="underline">Back to MotoFull panel</a>
+        <a href={`${PANEL}/subscription`} className="underline">Back to MotoFull panel</a>
       </p>
     </main>
   );

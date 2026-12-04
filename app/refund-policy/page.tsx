@@ -48,6 +48,12 @@ export default function RefundEnPage() {
           2–10 business days to show it on your card; this is under your
           bank&apos;s control.
         </p>
+        <p>
+          If you paid through our reseller Paddle.com (customers outside
+          Türkiye), the refund is issued by Paddle to your original payment
+          method under the same 14-day terms. You can also request it
+          directly from Paddle via the link in your receipt email.
+        </p>
       </Section>
 
       <Section n={3} title="After 14 days">

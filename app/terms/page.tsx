@@ -110,6 +110,17 @@ export default function TermsEnPage() {
           </a>{' '}
           pages.
         </p>
+        <p>
+          <strong>Customers outside Türkiye:</strong> our order process is
+          conducted by our online reseller{' '}
+          <a href="https://www.paddle.com" className="text-accent hover:underline" rel="noopener noreferrer">
+            Paddle.com
+          </a>
+          . Paddle.com is the Merchant of Record for all such orders. Paddle
+          provides all customer service inquiries and handles returns, and
+          charges any applicable sales tax or VAT. Customers in Türkiye pay
+          MotoFull directly through iyzico.
+        </p>
       </Section>
 
       <Section n={8} title="Termination">

@@ -21,8 +21,11 @@ export default function CookieEnPage() {
       <Section n={1} title="Advertising measurement only with your permission">
         <p>
           This marketing site has <strong>no</strong> third-party advertising
-          cookies or social media pixels, and we do not use external analytics
-          tools such as Google Analytics.
+          cookies or social media pixels, and we do not use Google Analytics. We
+          count page views with <strong>Vercel Web Analytics</strong> (Vercel Inc.,
+          our hosting provider), which sets no cookies, stores no IP addresses and
+          identifies visitors only by a hash that resets every day, so no one can
+          be followed across sites or days.
         </p>
         <p>
           The panel&apos;s demo sign-up page offers the <strong>Meta Pixel</strong>{' '}

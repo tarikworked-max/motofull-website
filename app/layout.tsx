@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { StorageNotice } from "@/components/storage-notice";
 import { themeBootScript } from "@/lib/theme";
 import "./globals.css";
@@ -78,6 +79,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         {children}
         <StorageNotice />
+        <Analytics />
       </body>
     </html>
   );

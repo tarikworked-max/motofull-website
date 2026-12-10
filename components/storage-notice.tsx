@@ -147,11 +147,11 @@ export function StorageNotice() {
 
         <p className="flex-1 text-sm leading-relaxed text-mist">
           <span className="font-semibold text-frost">
-            No tracking on this site.
+            No tracking cookies on this site.
           </span>{" "}
           MotoFull uses only the browser storage needed to keep you signed in
           and remember your language. No advertising cookies, no social pixels,
-          no third-party analytics.{" "}
+          only cookieless, anonymous visit counts (Vercel Web Analytics).{" "}
           <a
             href="/cookie-policy"
             className="font-semibold text-accent-soft underline underline-offset-4 transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"

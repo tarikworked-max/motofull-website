@@ -21,7 +21,12 @@ export default function CookieEnPage() {
       <Section n={1} title="Advertising measurement only with your permission">
         <p>
           This marketing site has <strong>no</strong> third-party advertising
-          cookies or social media pixels, and we do not use Google Analytics. We
+          cookies or social media pixels. <strong>Google Analytics</strong> (Google
+          Ireland Ltd.) runs <strong>only if you click &ldquo;Accept&rdquo;</strong> in the
+          banner at the bottom of the site; it helps us see which pages are
+          useful, with IP anonymisation on and advertising features off. If you
+          choose &ldquo;Only necessary&rdquo;, no Google script is loaded. To change your
+          choice, clear site data for www.motofull.com.tr. We also
           count page views with <strong>Vercel Web Analytics</strong> (Vercel Inc.,
           our hosting provider), which sets no cookies, stores no IP addresses and
           identifies visitors only by a hash that resets every day, so no one can
@@ -92,15 +97,21 @@ export default function CookieEnPage() {
               '90 days',
             ],
             [
-              <code key="n">motofull_storage_notice</code>,
+              <code key="n">motofull_analytics_consent</code>,
               'localStorage',
-              'Remembers that you dismissed the storage notice at the bottom of the site; otherwise it would appear on every visit.',
+              'Remembers whether you accepted or declined Google Analytics in the banner at the bottom of the site.',
               'Until you clear it',
+            ],
+            [
+              <code key="ga">_ga, _ga_*</code>,
+              'Cookie (Google)',
+              'Set by Google Analytics to count visits and pages. Only exists if you clicked “Accept”.',
+              '2 years',
             ],
           ]}
         />
         <p className="text-sm text-mist">
-          Apart from <code>_fbp</code>, none of these are <strong>cookies</strong>;
+          Apart from <code>_fbp</code> and <code>_ga</code>, none of these are <strong>cookies</strong>;
           they are browser storage and are not sent to the server automatically.
         </p>
       </Section>

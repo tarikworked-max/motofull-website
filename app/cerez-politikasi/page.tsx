@@ -19,8 +19,13 @@ export default function CookiePage() {
       <Section n={1} title="Reklam ölçümü yalnızca izninizle">
         <p>
           Bu tanıtım sitesinde üçüncü taraf reklam çerezi veya sosyal medya
-          piksel&apos;i <strong>bulunmuyor</strong>; Google Analytics benzeri harici bir
-          analitik aracı da kullanmıyoruz.
+          piksel&apos;i <strong>bulunmuyor</strong>. <strong>Google Analytics</strong>{' '}
+          (Google Ireland Ltd.) <strong>yalnızca sitenin altındaki bildirimde
+          &ldquo;Accept&rdquo; (Kabul et) derseniz</strong> çalışır; hangi sayfaların işe
+          yaradığını görmemize yarar, IP anonimleştirilir ve reklam özellikleri
+          kapalıdır. &ldquo;Only necessary&rdquo; (Yalnız zorunlu) derseniz hiçbir Google
+          betiği yüklenmez. Seçiminizi değiştirmek için www.motofull.com.tr site
+          verilerini temizleyin.
         </p>
         <p>
           Panelin demo kayıt sayfası, Facebook ve Instagram reklamlarımızdan
@@ -86,15 +91,21 @@ export default function CookiePage() {
               '90 gün',
             ],
             [
-              <code key="n">motofull_storage_notice</code>,
+              <code key="n">motofull_analytics_consent</code>,
               'localStorage',
-              'Sitenin altında çıkan depolama bildirimini kapattığınızı hatırlar; olmazsa bildirim her ziyarette yeniden çıkar.',
+              'Sitenin altındaki bildirimde Google Analytics\'i kabul edip etmediğinizi hatırlar.',
               'Siz temizleyene kadar',
+            ],
+            [
+              <code key="ga">_ga, _ga_*</code>,
+              'Çerez (Google)',
+              'Ziyaret ve sayfa sayımı için Google Analytics tarafından konur. Yalnızca “Kabul et” dediyseniz oluşur.',
+              '2 yıl',
             ],
           ]}
         />
         <p className="text-sm text-mist">
-          <code>_fbp</code> dışındakilerin hiçbiri <strong>çerez değil</strong>,
+          <code>_fbp</code> ve <code>_ga</code> dışındakilerin hiçbiri <strong>çerez değil</strong>,
           tarayıcı depolamasıdır ve sunucuya kendiliğinden gönderilmez.
         </p>
       </Section>

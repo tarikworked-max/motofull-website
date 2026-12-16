@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { StorageNotice } from "@/components/storage-notice";
+import { GoogleAnalytics } from "@/components/google-analytics";
 import { themeBootScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -80,6 +81,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <StorageNotice />
         <Analytics />
+        <GoogleAnalytics />
       </body>
     </html>
   );

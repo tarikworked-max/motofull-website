@@ -2,6 +2,7 @@
 
 import { ShieldCheck } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { readConsent, writeConsent } from "@/lib/consent";
 
 /**
  * StorageNotice — tarayıcı depolaması BİLDİRİMİ (onay kapısı DEĞİL).
@@ -74,7 +75,11 @@ export function StorageNotice() {
        için kapatıldığını da kaydedemeyiz ve her gezinmede yeniden
        belirip ziyaretçiyi rahatsız ederdi. */
     try {
-      if (!window.localStorage.getItem(STORAGE_KEY)) setMounted(true);
+      /* 16 Ara 2026: Google Analytics eklendi → bildirim artık gerçek bir
+         ONAY KAPISI. Seçim yapılmadıysa gösterilir; eski "Understood"
+         kaydı onay sayılmaz. */
+      void STORAGE_KEY;
+      if (readConsent() === null) setMounted(true);
     } catch {
       /* sessizce geç — bildirim gösterilmez */
     }
@@ -82,14 +87,9 @@ export function StorageNotice() {
 
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
 
-  const dismiss = useCallback(() => {
+  const decide = useCallback((v: "granted" | "denied") => {
     setClosing(true);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, "1");
-    } catch {
-      /* yazamadıysak bildirim bir sonraki ziyarette tekrar çıkar;
-         kabul edilebilir, alternatifi çökmek olurdu */
-    }
+    writeConsent(v);
     /* Geçiş bitince DOM'dan çık. */
     timer.current = setTimeout(() => setMounted(false), TRANSITION_MS);
   }, []);
@@ -100,11 +100,11 @@ export function StorageNotice() {
   useEffect(() => {
     if (!mounted) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") dismiss();
+      if (e.key === "Escape") decide("denied");
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [mounted, dismiss]);
+  }, [mounted, decide]);
 
   if (!mounted) return null;
 
@@ -114,7 +114,7 @@ export function StorageNotice() {
          bir bölge olarak duyurur. Uyarı (alert) DEĞİL — acil bir durum
          yok ve alert okumayı böler. */
       role="region"
-      aria-label="Browser storage notice"
+      aria-label="Cookie consent"
       className={[
         "fixed inset-x-0 bottom-0 z-50 flex justify-center p-4 sm:p-6",
         /**
@@ -147,11 +147,11 @@ export function StorageNotice() {
 
         <p className="flex-1 text-sm leading-relaxed text-mist">
           <span className="font-semibold text-frost">
-            No tracking cookies on this site.
+            Can we measure your visit?
           </span>{" "}
-          MotoFull uses only the browser storage needed to keep you signed in
-          and remember your language. No advertising cookies, no social pixels,
-          only cookieless, anonymous visit counts (Vercel Web Analytics).{" "}
+          With your OK we use Google Analytics to see which pages help
+          workshops, with IP anonymised and no advertising use. Without it, only
+          the storage needed to run the site and cookieless visit counts.{" "}
           <a
             href="/cookie-policy"
             className="font-semibold text-accent-soft underline underline-offset-4 transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
@@ -161,13 +161,22 @@ export function StorageNotice() {
           .
         </p>
 
-        <button
-          type="button"
-          onClick={dismiss}
-          className="shrink-0 rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-        >
-          Understood
-        </button>
+        <div className="flex shrink-0 gap-2">
+          <button
+            type="button"
+            onClick={() => decide("denied")}
+            className="rounded-full border border-white/20 px-5 py-2.5 text-sm font-semibold text-frost transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            Only necessary
+          </button>
+          <button
+            type="button"
+            onClick={() => decide("granted")}
+            className="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            Accept
+          </button>
+        </div>
       </div>
     </aside>
   );

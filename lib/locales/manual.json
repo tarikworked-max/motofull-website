@@ -80,7 +80,9 @@
   "Delivery": "Übergabe",
   "From arrival to <b>delivery</b>": "Von der Annahme bis zur <b>Übergabe</b>",
   "I ride a motorcycle": "Ich fahre Motorrad",
-  "I run a workshop or fleet": "Ich betreibe eine Werkstatt oder Flotte"
+  "I run a workshop or fleet": "Ich betreibe eine Werkstatt oder Flotte",
+  "Ride a motorcycle? <b>Get it free.</b>": "Fahren Sie Motorrad? <b>Die App ist kostenlos.</b>",
+  "This is the panel. <b>Not a mock-up.</b>": "Das ist das Panel. <b>Keine Attrappe.</b>"
  },
  "es": {
   "Download on the": "Descárgalo en el",
@@ -106,7 +108,13 @@
   "Mobile app": "App móvil",
   "Language": "Idioma",
   "/ month": "/ mes",
-  "See pricing": "Ver precios"
+  "See pricing": "Ver precios",
+  "The same job, far fewer keystrokes": "La misma orden de trabajo, muchas menos pulsaciones",
+  "See what maintenance is due": "Vea qué mantenimiento toca",
+  "Ride a motorcycle? <b>Get it free.</b>": "¿Va en moto? <b>La aplicación es gratuita.</b>",
+  "Run your motorcycle <b>workshop.</b>": "Gestiona tu <b>taller de motos.</b>",
+  "Run your motorcycle <b>rental fleet.</b>": "Gestiona tu <b>flota de alquiler de motos.</b>",
+  "Run your motorcycle <b>service team.</b>": "Gestiona tu <b>equipo de servicio técnico.</b>"
  },
  "it": {
   "Download on the": "Scarica su",
@@ -132,7 +140,11 @@
   "Mobile app": "App mobile",
   "Language": "Lingua",
   "/ month": "/ mese",
-  "See pricing": "Vedi prezzi"
+  "See pricing": "Vedi prezzi",
+  "This is the panel. <b>Not a mock-up.</b>": "Questo è il pannello. <b>Non è un mock-up.</b>",
+  "Run your motorcycle <b>workshop.</b>": "Gestisci la tua <b>officina moto.</b>",
+  "Run your motorcycle <b>rental fleet.</b>": "Gestisci la tua <b>flotta di moto a noleggio.</b>",
+  "Run your motorcycle <b>service team.</b>": "Gestisci il tuo <b>team di assistenza moto.</b>"
  },
  "fr": {
   "Download on the": "Télécharger dans l’",
@@ -163,7 +175,12 @@
   "Start free {n}-day demo": "Démarrer la démo gratuite de {n} jours",
   "Start {n}-day demo": "Démarrer la démo de {n} jours",
   "The demo runs for {n} days and does not require a card. It opens with sample workshop data so you can see how MotoFull behaves before entering anything real.": "La démo dure {n} jours et ne demande aucune carte. Elle s’ouvre avec des données d’atelier d’exemple pour que vous voyiez comment fonctionne MotoFull avant de saisir quoi que ce soit de réel.",
-  "Work orders, OBD diagnosis, inventory, bookings and a mobile app in one subscription — no separate tools to pay for. Start with a free {n}-day demo, no card required.": "Ordres de travail, diagnostic OBD, stock, rendez-vous et application mobile dans un seul abonnement — aucun outil séparé à payer. Commencez par une démo gratuite de {n} jours, sans carte."
+  "Work orders, OBD diagnosis, inventory, bookings and a mobile app in one subscription — no separate tools to pay for. Start with a free {n}-day demo, no card required.": "Ordres de travail, diagnostic OBD, stock, rendez-vous et application mobile dans un seul abonnement — aucun outil séparé à payer. Commencez par une démo gratuite de {n} jours, sans carte.",
+  "Welcome to MotoFull. <b>Who are you?</b>": "Bienvenue sur MotoFull. <b>Qui êtes-vous ?</b>",
+  "Ride a motorcycle? <b>Get it free.</b>": "Vous roulez à moto ? <b>L’application est gratuite.</b>",
+  "Run your motorcycle <b>workshop.</b>": "Gérez votre <b>atelier moto.</b>",
+  "Run your motorcycle <b>rental fleet.</b>": "Gérez votre <b>flotte de motos de location.</b>",
+  "Run your motorcycle <b>service team.</b>": "Gérez votre <b>équipe d’entretien moto.</b>"
  },
  "pt": {
   "Download on the": "Baixar na",
@@ -196,7 +213,11 @@
   "Start {n}-day demo": "Começar demo de {n} dias",
   "The demo runs for {n} days and does not require a card. It opens with sample workshop data so you can see how MotoFull behaves before entering anything real.": "A demo dura {n} dias e não exige cartão. Ela abre com dados de exemplo de oficina para você ver como o MotoFull funciona antes de inserir dados reais.",
   "What happens after the {n} days?": "O que acontece depois dos {n} dias?",
-  "Work orders, OBD diagnosis, inventory, bookings and a mobile app in one subscription — no separate tools to pay for. Start with a free {n}-day demo, no card required.": "Ordens de serviço, diagnóstico OBD, estoque, agendamentos e app móvel numa só assinatura — sem ferramentas separadas para pagar. Comece com uma demo grátis de {n} dias, sem cartão."
+  "Work orders, OBD diagnosis, inventory, bookings and a mobile app in one subscription — no separate tools to pay for. Start with a free {n}-day demo, no card required.": "Ordens de serviço, diagnóstico OBD, estoque, agendamentos e app móvel numa só assinatura — sem ferramentas separadas para pagar. Comece com uma demo grátis de {n} dias, sem cartão.",
+  "Refunds and withdrawal (Turkish)": "Reembolsos e direito de arrependimento (turco)",
+  "Run your motorcycle <b>workshop.</b>": "Gerencie sua <b>oficina de motos.</b>",
+  "Run your motorcycle <b>rental fleet.</b>": "Gerencie sua <b>frota de motos para aluguel.</b>",
+  "Run your motorcycle <b>service team.</b>": "Gerencie sua <b>equipe de manutenção de motos.</b>"
  },
  "nl": {
   "Download on the": "Download in de",
@@ -222,7 +243,13 @@
   "Mobile app": "Mobiele app",
   "Language": "Taal",
   "/ month": "/ maand",
-  "See pricing": "Bekijk prijzen"
+  "See pricing": "Bekijk prijzen",
+  "The workshop <b>in your pocket</b>": "De werkplaats <b>in uw zak</b>",
+  "Welcome to MotoFull. <b>Who are you?</b>": "Welkom bij MotoFull. <b>Wie bent u?</b>",
+  "This is the panel. <b>Not a mock-up.</b>": "Dit is het panel. <b>Geen mock-up.</b>",
+  "Run your motorcycle <b>workshop.</b>": "Beheer uw <b>motorwerkplaats.</b>",
+  "Run your motorcycle <b>rental fleet.</b>": "Beheer uw <b>verhuurvloot van motoren.</b>",
+  "Run your motorcycle <b>service team.</b>": "Beheer uw <b>motorserviceteam.</b>"
  },
  "pl": {
   "Download on the": "Pobierz z",
@@ -248,7 +275,12 @@
   "Mobile app": "Aplikacja mobilna",
   "Language": "Język",
   "/ month": "/ mies.",
-  "See pricing": "Zobacz cennik"
+  "See pricing": "Zobacz cennik",
+  "Quotes the rider approves online": "Wyceny, które motocyklista akceptuje online",
+  "From arrival to <b>delivery</b>": "Od przyjęcia do <b>wydania</b>",
+  "Run your motorcycle <b>workshop.</b>": "Zarządzaj swoim <b>warsztatem motocyklowym.</b>",
+  "Run your motorcycle <b>rental fleet.</b>": "Zarządzaj swoją <b>flotą motocykli na wynajem.</b>",
+  "Run your motorcycle <b>service team.</b>": "Zarządzaj swoim <b>zespołem serwisu motocykli.</b>"
  },
  "cs": {
   "Download on the": "Stáhnout v",
@@ -274,7 +306,12 @@
   "Mobile app": "Mobilní aplikace",
   "Language": "Jazyk",
   "/ month": "/ měsíc",
-  "See pricing": "Zobrazit ceník"
+  "See pricing": "Zobrazit ceník",
+  "Ride a motorcycle? <b>Get it free.</b>": "Jezdíte na motorce? <b>Aplikace je zdarma.</b>",
+  "Serving workshops worldwide": "Pro servisy a opravny po celém světě",
+  "Run your motorcycle <b>workshop.</b>": "Řiďte svůj <b>motoservis.</b>",
+  "Run your motorcycle <b>rental fleet.</b>": "Řiďte svou <b>půjčovnu motocyklů.</b>",
+  "Run your motorcycle <b>service team.</b>": "Řiďte svůj <b>servisní tým.</b>"
  },
  "ro": {
   "Download on the": "Descarcă din",
@@ -300,7 +337,10 @@
   "Mobile app": "Aplicația mobilă",
   "Language": "Limbă",
   "/ month": "/ lună",
-  "See pricing": "Vezi prețurile"
+  "See pricing": "Vezi prețurile",
+  "Run your motorcycle <b>workshop.</b>": "Gestionați <b>atelierul de motociclete.</b>",
+  "Run your motorcycle <b>rental fleet.</b>": "Gestionați <b>flota de motociclete de închiriat.</b>",
+  "Run your motorcycle <b>service team.</b>": "Gestionați <b>echipa de service moto.</b>"
  },
  "hu": {
   "Download on the": "Letöltés az",
@@ -326,7 +366,12 @@
   "Mobile app": "Mobilalkalmazás",
   "Language": "Nyelv",
   "/ month": "/ hó",
-  "See pricing": "Árak megtekintése"
+  "See pricing": "Árak megtekintése",
+  "Ride a motorcycle? <b>Get it free.</b>": "Motorozik? <b>Az alkalmazás ingyenes.</b>",
+  "What MotoFull Driver <b>does for you</b>": "Mit tesz Önért a <b>MotoFull Driver</b>",
+  "Run your motorcycle <b>workshop.</b>": "Irányítsa <b>motorszervizét.</b>",
+  "Run your motorcycle <b>rental fleet.</b>": "Irányítsa <b>bérmotor-flottáját.</b>",
+  "Run your motorcycle <b>service team.</b>": "Irányítsa <b>szervizcsapatát.</b>"
  },
  "el": {
   "Download on the": "Λήψη από το",
@@ -352,7 +397,14 @@
   "Mobile app": "Εφαρμογή κινητού",
   "Language": "Γλώσσα",
   "/ month": "/ μήνα",
-  "See pricing": "Δείτε τιμές"
+  "See pricing": "Δείτε τιμές",
+  "What MotoFull Driver <b>does for you</b>": "Τι κάνει το MotoFull Driver <b>για εσάς</b>",
+  "Quotes the rider approves online": "Προσφορές τιμών που εγκρίνει ο μοτοσικλετιστής online",
+  "Ride a motorcycle? <b>Get it free.</b>": "Οδηγείτε μοτοσυκλέτα; <b>Η εφαρμογή είναι δωρεάν.</b>",
+  "Tell us about <b>your workshop</b>": "Πείτε μας για <b>το συνεργείο σας</b>",
+  "Run your motorcycle <b>workshop.</b>": "Διαχειριστείτε το <b>συνεργείο μοτοσυκλετών σας.</b>",
+  "Run your motorcycle <b>rental fleet.</b>": "Διαχειριστείτε τον <b>στόλο ενοικίασης μοτοσυκλετών σας.</b>",
+  "Run your motorcycle <b>service team.</b>": "Διαχειριστείτε την <b>ομάδα σέρβις σας.</b>"
  },
  "sv": {
   "Download on the": "Hämta i",
@@ -378,7 +430,10 @@
   "Mobile app": "Mobilapp",
   "Language": "Språk",
   "/ month": "/ mån",
-  "See pricing": "Se priser"
+  "See pricing": "Se priser",
+  "Run your motorcycle <b>workshop.</b>": "Styr din <b>motorcykelverkstad.</b>",
+  "Run your motorcycle <b>rental fleet.</b>": "Styr din <b>uthyrningsflotta av motorcyklar.</b>",
+  "Run your motorcycle <b>service team.</b>": "Styr ditt <b>serviceteam.</b>"
  },
  "uk": {
   "Download on the": "Завантажте в",
@@ -412,7 +467,8 @@
   "Delivery": "Видача",
   "From arrival to <b>delivery</b>": "Від приймання до <b>видачі</b>",
   "I ride a motorcycle": "Я їжджу на мотоциклі",
-  "I run a workshop or fleet": "У мене майстерня або автопарк"
+  "I run a workshop or fleet": "У мене майстерня або автопарк",
+  "Quotes the rider approves online": "Кошториси, які мотоцикліст погоджує онлайн"
  },
  "ru": {
   "Download on the": "Загрузите в",
@@ -446,7 +502,9 @@
   "Delivery": "Выдача",
   "From arrival to <b>delivery</b>": "От приёмки до <b>выдачи</b>",
   "I ride a motorcycle": "Я езжу на мотоцикле",
-  "I run a workshop or fleet": "У меня мастерская или автопарк"
+  "I run a workshop or fleet": "У меня мастерская или автопарк",
+  "Quotes the rider approves online": "Сметы, которые мотоциклист согласует онлайн",
+  "What MotoFull Driver <b>does for you</b>": "Что MotoFull Driver <b>делает для вас</b>"
  },
  "ka": {
   "Download on the": "ჩამოტვირთეთ",
@@ -480,7 +538,10 @@
   "Delivery": "ჩაბარება",
   "From arrival to <b>delivery</b>": "მიღებიდან <b>ჩაბარებამდე</b>",
   "I ride a motorcycle": "მოტოციკლით დავდივარ",
-  "I run a workshop or fleet": "მაქვს სახელოსნო ან ავტოპარკი"
+  "I run a workshop or fleet": "მაქვს სახელოსნო ან ავტოპარკი",
+  "What MotoFull Driver <b>does for you</b>": "რას აკეთებს MotoFull Driver <b>თქვენთვის</b>",
+  "Ride a motorcycle? <b>Get it free.</b>": "მოტოციკლს ატარებთ? <b>აპი უფასოა.</b>",
+  "Refunds and withdrawal (Turkish)": "თანხის დაბრუნება და ხელშეკრულებიდან გასვლის უფლება (თურქული)"
  },
  "ja": {
   "Download on the": "ダウンロード",
@@ -514,7 +575,10 @@
   "Delivery": "納車",
   "From arrival to <b>delivery</b>": "入庫から<b>納車</b>まで",
   "I ride a motorcycle": "バイクに乗っています",
-  "I run a workshop or fleet": "整備工場・フリートを運営しています"
+  "I run a workshop or fleet": "整備工場・フリートを運営しています",
+  "Ride a motorcycle? <b>Get it free.</b>": "バイクに乗りますか？<b>アプリは無料です。</b>",
+  "Refunds and withdrawal (Turkish)": "返金と契約の撤回（トルコ語）",
+  "Everything your bike needs. <b>One app.</b>": "バイクに必要なすべてを、<b>ひとつのアプリで。</b>"
  },
  "ko": {
   "Download on the": "다운로드하기",
@@ -551,7 +615,9 @@
   "Delivery": "출고",
   "From arrival to <b>delivery</b>": "입고부터 <b>출고</b>까지",
   "I ride a motorcycle": "오토바이를 탑니다",
-  "I run a workshop or fleet": "정비소 또는 차량을 운영합니다"
+  "I run a workshop or fleet": "정비소 또는 차량을 운영합니다",
+  "What MotoFull Driver <b>does for you</b>": "MotoFull Driver가 <b>해 드리는 일</b>",
+  "This is the panel. <b>Not a mock-up.</b>": "이것이 실제 패널입니다. <b>목업이 아닙니다.</b>"
  },
  "zh": {
   "Download on the": "下载于",
@@ -585,7 +651,10 @@
   "Delivery": "交车",
   "From arrival to <b>delivery</b>": "从进店到<b>交车</b>",
   "I ride a motorcycle": "我骑摩托车",
-  "I run a workshop or fleet": "我经营维修店或车队"
+  "I run a workshop or fleet": "我经营维修店或车队",
+  "Ride a motorcycle? <b>Get it free.</b>": "您骑摩托车吗？<b>应用完全免费。</b>",
+  "This is the panel. <b>Not a mock-up.</b>": "这就是真实的面板。<b>不是效果图。</b>",
+  "Frequently asked <b>questions</b>": "常见<b>问题</b>"
  },
  "zt": {
   "Download on the": "下載於",
@@ -619,6 +688,9 @@
   "Delivery": "交車",
   "From arrival to <b>delivery</b>": "從進廠到<b>交車</b>",
   "I ride a motorcycle": "我騎機車",
-  "I run a workshop or fleet": "我經營維修廠或車隊"
+  "I run a workshop or fleet": "我經營維修廠或車隊",
+  "Ride a motorcycle? <b>Get it free.</b>": "您騎機車嗎？<b>App 完全免費。</b>",
+  "This is the panel. <b>Not a mock-up.</b>": "這就是真實的面板。<b>不是示意圖。</b>",
+  "Frequently asked <b>questions</b>": "常見<b>問題</b>"
  }
 }

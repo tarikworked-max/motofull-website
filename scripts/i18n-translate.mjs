@@ -15,9 +15,20 @@ const GLOSSARY = [
   [/\briders\b/g, 'motorcyclists'], [/\bRiders\b/g, 'Motorcyclists'], [/\brider\b/g, 'motorcyclist'], [/\bRider\b/g, 'Motorcyclist'],
   [/\bjobs\b/g, 'work orders'], [/\bJobs\b/g, 'Work orders'], [/\bjob\b/g, 'work order'], [/\bJob\b/g, 'Work order'],
   [/\bunpaid\b/g, 'not yet paid'],
+  // Belirsiz kelimeler: 'plate' → tabak/disk, 'quote' → alıntı, 'withdrawal' → para çekme olarak çevriliyordu.
+  [/\bplate\b/g, 'licence plate'], [/\bPlate\b/g, 'Licence plate'],
+  [/\bquotes\b/g, 'price quotes'], [/\bQuotes\b/g, 'Price quotes'], [/\bquote\b/g, 'price quote'],
+  [/\bwithdrawal\b/g, 'right of withdrawal'],
+  // 'workshop' birçok dilde seminer/eğitim olarak çevriliyordu.
+  [/\bworkshops\b/g, 'repair shops'], [/\bWorkshops\b/g, 'Repair shops'], [/\bworkshop\b/g, 'repair shop'], [/\bWorkshop\b/g, 'Repair shop'],
+  [/\b[Ww]orkshop’s\b/g, 'repair shop’s'],
+  [/^Ride a motorcycle\? <b>Get it free\.<\/b>$/, 'Do you ride a motorcycle? <b>The app is free.</b>'],
 ];
+// Ürün adı çevrilmesin ("Driver" → sürücü/驱动程序 oluyordu): sayıya çevirip geri koy.
+const BRAND = [['MotoFull Driver', '9140']];
 async function tr(text, tl) {
   let q = text; for (const [a, b] of GLOSSARY) q = q.replace(a, b); for (const [k, v] of Object.entries(PH)) q = q.replaceAll(`{${k}}`, v);
+  for (const [b, v] of BRAND) q = q.replaceAll(b, v);
   for (let a = 0; a < 5; a++) {
     try {
       const r = await fetch(`https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=en&tl=${G[tl] || tl}&q=${encodeURIComponent(q)}`);
@@ -28,6 +39,7 @@ async function tr(text, tl) {
       for (const [k, v] of Object.entries(PH)) {
         if (text.includes(`{${k}}`)) { if (!out.includes(v)) return null; out = out.replaceAll(v, `{${k}}`); }
       }
+      for (const [b, v] of BRAND) { if (text.includes(b)) { if (!out.includes(v)) return null; out = out.replaceAll(v, b); } }
       return out;
     } catch { await sleep(800 * (a + 1)); }
   }

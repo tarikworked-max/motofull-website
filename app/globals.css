@@ -354,3 +354,20 @@ html.light .road-dash { background-image: linear-gradient(90deg, rgba(255, 255, 
   .speed-line, .road-dash { animation: none; }
   .speed-line { display: none; }
 }
+
+/* ======================================================================
+   PERFORMANS (Ara 2026): sayfada onlarca .glass kartı vardı ve her biri
+   arka planı bulanıklaştırıyordu (backdrop-filter); üstüne 120px bulanık
+   "aurora" lekeleri sürekli hareket ediyordu → kaydırmada takılma.
+   Kartlar zaten neredeyse opak; bulanıklık yalnızca sabit katmanlarda
+   (menü, pencereler) kalır. Aurora durağan.
+   ====================================================================== */
+.glass {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.aurora { animation: none; will-change: auto; }
+@media (max-width: 767px) {
+  .aurora { display: none; }
+  .glass-strong { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+}

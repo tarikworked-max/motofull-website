@@ -1,4 +1,14 @@
 import { headers } from "next/headers";
+import { m } from "@/lib/i18n";
+import { localizedMetadata } from "@/lib/i18n-server";
+
+export async function generateMetadata() {
+  return localizedMetadata(
+    "/",
+    m("MotoFull — Workshop Management for Motorcycle Service"),
+    m("MotoFull is workshop management software for motorcycle service businesses. Customers, motorcycle history, work orders, inventory, maintenance reminders and AI-assisted diagnosis in one panel. Free 7-day demo."),
+  );
+}
 import { marketFromCountry } from "@/lib/pricing";
 import { getLivePricing } from "@/lib/livePricing";
 import { DemoProvider } from "@/components/demo-modal";

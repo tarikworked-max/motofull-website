@@ -14,9 +14,12 @@ import {
   ArrowRight, Bike, Bot, CalendarClock, FileText, LifeBuoy, MapPin, Receipt,
   Search, Share2, ShieldCheck, Star, Wrench,
 } from "lucide-react";
+import Image from "next/image";
 import { useRef } from "react";
 import { Reveal, SectionHeading } from "./ui";
 import { Phone, SpeedLines } from "./site-v3";
+import { m } from "@/lib/i18n";
+import { useLocalePath, useT, rich } from "./i18n-provider";
 
 export const APP_STORE_URL = "https://apps.apple.com/app/id6824628068";
 export const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.motofull.mobile";
@@ -42,23 +45,27 @@ function PlayLogo({ className = "" }: { className?: string }) {
   );
 }
 
-export function StoreBadges({ center = false }: { center?: boolean }) {
-  const cls =
-    "keep-dark group flex items-center gap-3 rounded-2xl bg-slate-950 px-5 py-3 text-white ring-1 ring-white/10 transition hover:-translate-y-0.5 hover:ring-accent/50";
+export function StoreBadges({ center = false, size = "md" }: { center?: boolean; size?: "md" | "lg" }) {
+  const t = useT();
+  const big = size === "lg";
+  const cls = `keep-dark group relative flex items-center gap-3 overflow-hidden rounded-2xl bg-slate-950 text-white shadow-[0_14px_30px_-12px_rgba(15,23,42,0.55)] min-w-[210px] ring-1 ring-white/10 transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-14px_rgba(255,107,26,0.55)] hover:ring-accent/60 ${big ? "px-6 py-3.5" : "px-5 py-3"}`;
+  const shine = <span className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-700 group-hover:translate-x-[300%]" aria-hidden="true" />;
   return (
-    <div className={`flex flex-col gap-3 sm:flex-row ${center ? "items-center justify-center" : ""}`}>
-      <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className={cls} aria-label="Download MotoFull on the App Store">
-        <AppleLogo className="h-7 w-7" />
+    <div className={`flex flex-col gap-3 sm:flex-row ${center ? "items-center justify-center" : "items-center lg:items-start"}`}>
+      <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className={cls} aria-label={t("Download on the") + " App Store"}>
+        {shine}
+        <AppleLogo className={big ? "h-8 w-8" : "h-7 w-7"} />
         <span className="text-left leading-tight">
-          <span className="block text-[11px] text-white/70">Download on the</span>
-          <span className="block text-lg font-semibold">App Store</span>
+          <span className="block text-[11px] text-white/70">{t("Download on the")}</span>
+          <span className={`block font-semibold ${big ? "text-xl" : "text-lg"}`}>App Store</span>
         </span>
       </a>
-      <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className={cls} aria-label="Get MotoFull on Google Play">
-        <PlayLogo className="h-7 w-7" />
+      <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className={cls} aria-label={t("Get it on") + " Google Play"}>
+        {shine}
+        <PlayLogo className={big ? "h-8 w-8" : "h-7 w-7"} />
         <span className="text-left leading-tight">
-          <span className="block text-[11px] text-white/70">Get it on</span>
-          <span className="block text-lg font-semibold">Google Play</span>
+          <span className="block text-[11px] uppercase tracking-wide text-white/70">{t("Get it on")}</span>
+          <span className={`block font-semibold ${big ? "text-xl" : "text-lg"}`}>Google Play</span>
         </span>
       </a>
     </div>
@@ -68,6 +75,7 @@ export function StoreBadges({ center = false }: { center?: boolean }) {
 /* ───────── 1. Hero ───────── */
 
 export function DriverHero() {
+  const t = useT();
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y1 = useTransform(scrollYProgress, [0, 1], [40, -40]);
@@ -83,22 +91,19 @@ export function DriverHero() {
             initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
             className="glass mb-6 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm text-mist"
           >
-            <Bike className="h-4 w-4 text-accent" /> MotoFull Driver · free for riders
+            <Bike className="h-4 w-4 text-accent" /> MotoFull Driver · {t("free for riders")}
           </motion.span>
           <motion.h1
             initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1 }}
             className="font-display text-4xl font-bold leading-[1.08] tracking-tight text-frost sm:text-6xl"
           >
-            Your motorcycle,
-            <br />
-            <span className="text-gradient">in your pocket.</span>
+            {rich(t("Your motorcycle,<br><b>in your pocket.</b>"))}
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2 }}
             className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-mist sm:text-xl lg:mx-0"
           >
-            Know what service is due, keep your documents and expenses, find a workshop, ask the AI assistant
-            and call for help on the road — in one free app.
+            {t("Know what service is due, keep your documents and expenses, find a workshop, ask the AI assistant and call for help on the road — in one free app.")}
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.3 }}
@@ -107,13 +112,13 @@ export function DriverHero() {
             <StoreBadges />
           </motion.div>
           <p className="mt-4 flex items-center justify-center gap-2 text-sm text-mist lg:justify-start">
-            <ShieldCheck className="h-4 w-4 text-emerald-400" /> Free to download. No card required.
+            <ShieldCheck className="h-4 w-4 text-emerald-400" /> {t("Free to download. No card required.")}
           </p>
         </div>
         <div ref={ref} className="relative flex h-[560px] justify-center gap-6">
           <div className="absolute inset-x-10 top-10 h-3/4 rounded-3xl bg-accent/20 blur-3xl" aria-hidden="true" />
-          <motion.div style={{ y: y1 }} className="relative w-56 sm:w-60"><Phone src="/screens/driver/home.webp" alt="MotoFull Driver home screen with next service and insurance reminder" /></motion.div>
-          <motion.div style={{ y: y2 }} className="relative hidden w-56 sm:block sm:w-60"><Phone src="/screens/driver/care.webp" alt="MotoFull Driver maintenance plan" /></motion.div>
+          <motion.div style={{ y: y1 }} className="relative w-56 sm:w-60"><Phone src="/screens/driver/home.webp" alt={t("MotoFull Driver home screen with next service and insurance reminder")} /></motion.div>
+          <motion.div style={{ y: y2 }} className="relative hidden w-56 sm:block sm:w-60"><Phone src="/screens/driver/care.webp" alt={t("MotoFull Driver maintenance plan")} /></motion.div>
         </div>
       </div>
     </section>
@@ -123,31 +128,32 @@ export function DriverHero() {
 /* ───────── 2. Özellik turu (gerçek ekranlar) ───────── */
 
 const SHOWCASE = [
-  { icon: CalendarClock, t: "Know what's due", d: "Your bike's maintenance plan by kilometres and date. See what's next and how far away it is — before it's late.", src: "/screens/driver/care.webp" },
-  { icon: Bot, t: "AI assistant, built for bikes", d: "Describe a noise or a problem and get likely causes and what to check. Included free every month.", src: "/screens/driver/assistant.webp" },
-  { icon: MapPin, t: "Find a workshop", d: "Workshops near you that take online bookings, with ratings from other riders.", src: "/screens/driver/shops.webp" },
-  { icon: LifeBuoy, t: "SOS on the road", d: "Nearest towing and repair from map data, one tap to call.", src: "/screens/driver/sos.webp" },
+  { icon: CalendarClock, t: m("See what maintenance is due"), d: m("Your bike's maintenance plan by kilometres and date. See what's next and how far away it is — before it's late."), src: "/screens/driver/care.webp" },
+  { icon: Bot, t: m("AI assistant, built for bikes"), d: m("Describe a noise or a problem and get likely causes and what to check. Included free every month."), src: "/screens/driver/assistant.webp" },
+  { icon: MapPin, t: m("Find a workshop"), d: m("Workshops near you that take online bookings, with ratings from other riders."), src: "/screens/driver/shops.webp" },
+  { icon: LifeBuoy, t: m("SOS on the road"), d: m("Nearest towing and repair from map data, one tap to call."), src: "/screens/driver/sos.webp" },
 ];
 
 export function DriverShowcase() {
+  const t = useT();
   return (
     <section id="ozellikler" className="relative py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <SectionHeading
-          eyebrow="Real screens"
-          title={<>Everything your bike needs. <span className="text-gradient">One app.</span></>}
-          subtitle="Screenshots from the MotoFull app with demo data."
+          eyebrow={t("Real screens")}
+          title={<>{rich(t("Everything your bike needs. <b>One app.</b>"))}</>}
+          subtitle={t("Screenshots from the MotoFull app with demo data.")}
         />
         <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {SHOWCASE.map((s, k) => (
             <Reveal key={s.t} delay={k * 0.08}>
               <div className="flex h-full flex-col">
-                <div className="mx-auto w-52"><Phone src={s.src} alt={`MotoFull Driver — ${s.t}`} /></div>
+                <div className="mx-auto w-52"><Phone src={s.src} alt={`MotoFull Driver — ${t(s.t)}`} /></div>
                 <div className="mt-6 flex items-center gap-3">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent"><s.icon className="h-[18px] w-[18px]" /></span>
-                  <h3 className="font-semibold text-frost">{s.t}</h3>
+                  <h3 className="font-semibold text-frost">{t(s.t)}</h3>
                 </div>
-                <p className="mt-2 text-sm leading-relaxed text-mist">{s.d}</p>
+                <p className="mt-2 text-sm leading-relaxed text-mist">{t(s.d)}</p>
               </div>
             </Reveal>
           ))}
@@ -160,22 +166,23 @@ export function DriverShowcase() {
 /* ───────── 3. Özellik ızgarası ───────── */
 
 const FEATURES = [
-  { icon: CalendarClock, t: "Maintenance reminders", d: "Service plan by km and date, with reminder emails before it's due." },
-  { icon: FileText, t: "Documents & expiry", d: "Insurance, inspection and licence dates in one place — reminded before they expire." },
-  { icon: Receipt, t: "Expenses", d: "Fuel, parts and service costs, so you know what your bike really costs." },
-  { icon: Wrench, t: "Service history", d: "Records from MotoFull workshops land in your app. Scan the job's QR to add it." },
-  { icon: Share2, t: "Share your history", d: "Send a link to your bike's service history — useful when you sell it." },
-  { icon: Search, t: "Used-bike check", d: "Open the seller's MotoFull history link and check the service record and mileage before you buy." },
-  { icon: Star, t: "Workshop reviews", d: "Rate the workshops you used and read what other riders say." },
-  { icon: Bot, t: "AI assistant", d: "Ask about your bike in plain words. Free monthly questions included." },
-  { icon: LifeBuoy, t: "Emergency help", d: "Nearest towing and repair on the map, wherever you break down." },
+  { icon: CalendarClock, t: m("Maintenance reminders"), d: m("Service plan by km and date, with reminder emails before it's due.") },
+  { icon: FileText, t: m("Documents & expiry"), d: m("Insurance, inspection and licence dates in one place — reminded before they expire.") },
+  { icon: Receipt, t: m("Expenses"), d: m("Fuel, parts and service costs, so you know what your bike really costs.") },
+  { icon: Wrench, t: m("Service history"), d: m("Records from MotoFull workshops land in your app. Scan the job's QR to add it.") },
+  { icon: Share2, t: m("Share your history"), d: m("Send a link to your bike's service history — useful when you sell it.") },
+  { icon: Search, t: m("Used-bike check"), d: m("Open the seller's MotoFull history link and check the service record and mileage before you buy.") },
+  { icon: Star, t: m("Workshop reviews"), d: m("Rate the workshops you used and read what other riders say.") },
+  { icon: Bot, t: m("AI assistant"), d: m("Ask about your bike in plain words. Free monthly questions included.") },
+  { icon: LifeBuoy, t: m("Emergency help"), d: m("Nearest towing and repair on the map, wherever you break down.") },
 ];
 
 export function DriverFeatures() {
+  const t = useT();
   return (
     <section id="neler-var" className="relative py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        <SectionHeading eyebrow="Everything included" title={<>What MotoFull Driver <span className="text-gradient">does for you</span></>} subtitle="Every feature below is live in the app today." />
+        <SectionHeading eyebrow={t("Everything included")} title={<>{rich(t("What MotoFull Driver <b>does for you</b>"))}</>} subtitle={t("Every feature below is live in the app today.")} />
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((f, k) => (
             <Reveal key={f.t} delay={(k % 3) * 0.06}>
@@ -183,8 +190,8 @@ export function DriverFeatures() {
                 <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-accent/10 text-accent transition group-hover:scale-110 group-hover:rotate-[-6deg] group-hover:bg-accent group-hover:text-white">
                   <f.icon className="h-5 w-5" />
                 </span>
-                <h3 className="font-semibold text-frost">{f.t}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-mist">{f.d}</p>
+                <h3 className="font-semibold text-frost">{t(f.t)}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-mist">{t(f.d)}</p>
               </div>
             </Reveal>
           ))}
@@ -197,16 +204,45 @@ export function DriverFeatures() {
 /* ───────── 4. İndir ───────── */
 
 export function DriverDownload() {
+  const t = useT();
+  const lp = useLocalePath();
   return (
-    <section id="indir" className="relative overflow-hidden py-20 sm:py-28">
-      <div className="aurora left-1/2 top-0 h-[420px] w-[720px] -translate-x-1/2 bg-accent/12" aria-hidden="true" />
-      <div className="relative mx-auto max-w-3xl px-5 text-center lg:px-8">
-        <SectionHeading eyebrow="Get the app" title={<>Ride a motorcycle? <span className="text-gradient">Get it free.</span></>} subtitle="iPhone and Android. Sign up in the app and choose “I'm a rider”." />
-        <div className="mt-10"><StoreBadges center /></div>
-        <p className="mt-10 text-sm text-mist">
-          Run a workshop or a rental fleet?{" "}
-          <a href="/" className="inline-flex items-center gap-1 font-semibold text-accent hover:text-accent-soft">
-            See MotoFull for services <ArrowRight className="h-3.5 w-3.5" />
+    <section id="indir" className="relative py-20 sm:py-28">
+      <div className="mx-auto max-w-6xl px-4 sm:px-5 lg:px-8">
+        <Reveal>
+          <div className="keep-dark relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#ff7a2f] via-accent to-[#e0520c] px-6 pt-10 text-white shadow-[0_40px_90px_-40px_rgba(255,107,26,0.7)] sm:px-12 sm:pt-14 lg:px-16 lg:py-16">
+            <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-white/15 blur-2xl" aria-hidden="true" />
+            <div className="pointer-events-none absolute -bottom-32 left-1/3 h-72 w-72 rounded-full bg-black/10 blur-2xl" aria-hidden="true" />
+            <div className="relative grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
+              <div className="text-center lg:text-left">
+                <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-sm font-semibold">
+                  <ShieldCheck className="h-4 w-4" /> {t("Free on iPhone and Android")}
+                </span>
+                <h2 className="mt-5 font-display text-3xl font-bold leading-tight sm:text-5xl">
+                  {rich(t("Ride a motorcycle? <b>Get it free.</b>"), "text-white underline decoration-white/40 decoration-4 underline-offset-8")}
+                </h2>
+                <p className="mx-auto mt-4 max-w-lg text-base text-white/85 sm:text-lg lg:mx-0">
+                  {t("Download MotoFull, sign up and choose “I'm a rider”. Your garage, reminders and the AI assistant are ready in a minute.")}
+                </p>
+                <div className="mt-8 flex flex-col items-center gap-6 lg:flex-row lg:items-center">
+                  <StoreBadges size="lg" />
+                  <div className="hidden items-center gap-3 rounded-2xl bg-white p-2.5 pr-4 text-slate-900 shadow-xl lg:flex">
+                    <Image src="/qr-indir.png" alt="" width={88} height={88} className="h-[88px] w-[88px]" />
+                    <span className="max-w-[9rem] text-xs font-semibold leading-snug">{t("Scan with your phone camera to download")}</span>
+                  </div>
+                </div>
+              </div>
+              <div className="relative mx-auto flex h-[300px] w-full max-w-sm justify-center overflow-hidden sm:h-[380px] lg:h-[420px]">
+                <div className="absolute top-6 w-44 -rotate-6 sm:w-52"><Phone src="/screens/driver/assistant.webp" alt={t("AI assistant, built for bikes")} /></div>
+                <div className="absolute left-1/2 top-0 w-48 translate-x-[-10%] rotate-3 sm:w-56"><Phone src="/screens/driver/home.webp" alt={t("MotoFull Driver home screen with next service and insurance reminder")} /></div>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+        <p className="mt-10 text-center text-sm text-mist">
+          {t("Run a workshop or a rental fleet?")}{" "}
+          <a href={lp("/?for=service")} className="inline-flex items-center gap-1 font-semibold text-accent hover:text-accent-soft">
+            {t("See MotoFull for services")} <ArrowRight className="h-3.5 w-3.5" />
           </a>
         </p>
       </div>
@@ -216,10 +252,12 @@ export function DriverDownload() {
 
 /* Mobil altta sabit indirme çubuğu — servis tarafındaki StickyCTA'nın eşi. */
 export function DriverStickyCTA() {
+  const t = useT();
   return (
     <div className="glass-strong fixed inset-x-0 bottom-0 z-[70] border-t border-white/10 p-3 lg:hidden">
-      <a href="/indir" className="block w-full rounded-xl bg-accent py-3.5 text-center font-semibold text-white glow-orange">
-        Download free app
+      <a href="/indir" className="flex w-full items-center justify-center gap-2.5 rounded-xl bg-accent py-3.5 text-center font-semibold text-white glow-orange">
+        <AppleLogo className="h-5 w-5" /><PlayLogo className="h-[18px] w-[18px]" />
+        {t("Download free app")}
       </a>
     </div>
   );

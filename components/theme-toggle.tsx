@@ -3,6 +3,7 @@
 import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 import { THEME_KEY } from "@/lib/theme";
+import { useT } from "./i18n-provider";
 
 
 function apply(theme: "light" | "dark") {
@@ -15,6 +16,7 @@ function apply(theme: "light" | "dark") {
  * switch instantly.
  */
 export function ThemeToggle({ className = "" }: { className?: string }) {
+  const t = useT();
   const [theme, setTheme] = useState<"light" | "dark">("dark");
 
   useEffect(() => {
@@ -34,7 +36,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
     vt.finished.finally(() => { clearTimeout(guard); delete document.documentElement.dataset.themeAnim; });
   };
 
-  const label = theme === "light" ? "Switch to dark theme" : "Switch to light theme";
+  const label = theme === "light" ? t("Switch to dark theme") : t("Switch to light theme");
   return (
     <button
       type="button"

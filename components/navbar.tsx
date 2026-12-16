@@ -9,48 +9,50 @@ import { ThemeToggle } from "./theme-toggle";
 import { TRIAL_DAYS } from "@/lib/pricing";
 import { company } from "@/lib/company";
 import { rememberAudience } from "./audience-chooser";
+import { LanguagePicker } from "./language-picker";
+import { useLocalePath, useT } from "./i18n-provider";
+import { m } from "@/lib/i18n";
 
 const driverLinks = [
-  { href: "#ozellikler", label: "Screens" },
-  { href: "#neler-var", label: "Features" },
-  { href: "#indir", label: "Download" },
+  { href: "#ozellikler", label: m("Screens") },
+  { href: "#neler-var", label: m("Features") },
+  { href: "#indir", label: m("Download") },
 ];
 
 /* Servis / Driver anahtarı — iki site arasında geçiş. */
 function SideSwitch({ mode }: { mode: "service" | "driver" }) {
+  const t = useT();
+  const lp = useLocalePath();
   const item = (v: "service" | "driver", label: string, href: string) => (
     <a
       href={href}
       onClick={() => rememberAudience(v)}
       aria-current={mode === v ? "page" : undefined}
-      className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${mode === v ? "bg-accent text-white" : "text-mist hover:text-frost"}`}
+      className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition ${mode === v ? "bg-accent text-white" : "text-mist hover:text-frost"}`}
     >
       {label}
     </a>
   );
   return (
     <div className="glass flex items-center gap-1 rounded-xl p-1">
-      {item("service", "Services", "/?for=service")}
-      {item("driver", "Driver", "/driver")}
+      {item("service", t("Services"), lp("/?for=service"))}
+      {item("driver", "Driver", lp("/driver"))}
     </div>
   );
 }
 
 const links = [
-  { href: "#ozellikler", label: "Features" },
-  { href: "#panel", label: "The panel" },
-  { href: "#mobil", label: "Mobile app" },
-  { href: "#surec", label: "How it works" },
-  /* Guven bolumu menude: "gercek bir sirket miyiz" sorusu ziyaretcinin
-     aklina fiyati gormeden once geliyor, cevabi da menuden ulasilabilir
-     olmali. */
-  { href: "#guven", label: "Who we are" },
-  { href: "#fiyatlar", label: "Plans" },
-  { href: "#sss", label: "FAQ" },
+  { href: "#ozellikler", label: m("Features") },
+  { href: "#panel", label: m("The panel") },
+  { href: "#mobil", label: m("Mobile app") },
+  { href: "#fiyatlar", label: m("Plans") },
+  { href: "#sss", label: m("FAQ") },
 ];
 
 export function Navbar({ mode = "service" }: { mode?: "service" | "driver" }) {
   const navLinks = mode === "driver" ? driverLinks : links;
+  const t = useT();
+  const lp = useLocalePath();
   const { open } = useDemo();
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
@@ -64,61 +66,63 @@ export function Navbar({ mode = "service" }: { mode?: "service" | "driver" }) {
         scrolled ? "glass-strong shadow-lg shadow-black/30" : "bg-transparent"
       }`}
     >
-      <nav className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 lg:px-8" aria-label="Main navigation">
+      <nav className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 xl:px-8" aria-label={t("Main navigation")}>
         <div className="flex items-center gap-3">
-          <a href={mode === "driver" ? "/driver" : "/?for=service"} aria-label="MotoFull home">
+          <a href={lp(mode === "driver" ? "/driver" : "/?for=service")} aria-label="MotoFull">
             <Logo />
           </a>
-          <span className={mode === "driver" ? "hidden sm:block" : "hidden sm:block lg:hidden xl:block"}><SideSwitch mode={mode} /></span>
+          <span className="hidden sm:block"><SideSwitch mode={mode} /></span>
         </div>
 
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="hidden items-center gap-1 xl:flex">
           {navLinks.map((l) => (
             <li key={l.href}>
               <a
                 href={l.href}
-                className="rounded-lg px-3.5 py-2 text-sm font-medium text-mist transition hover:bg-white/5 hover:text-frost"
+                className="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-mist transition hover:bg-white/5 hover:text-frost"
               >
-                {l.label}
+                {t(l.label)}
               </a>
             </li>
           ))}
         </ul>
 
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-3 xl:flex">
+          <LanguagePicker page={mode === "driver" ? "/driver" : "/"} />
           <ThemeToggle />
           {/* PANEL GİRİŞİ — hesabı olan doğrudan girsin.
               Önceden panele giden tek bağlantı altbilgideydi; dönen
               bir kullanıcı için giriş ekranı, demo başlatmaktan daha
               sık aranan şeydir. */}
           {mode === "driver" ? (
-            <a href="#indir" className="rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-accent-soft glow-orange">
-              Get the free app
+            <a href="#indir" className="whitespace-nowrap rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-accent-soft glow-orange">
+              {t("Get the free app")}
             </a>
           ) : (
             <>
           <a
               href={company.panelUrl}
-              className="rounded-xl border border-white/12 px-4 py-2.5 text-sm font-semibold text-frost transition hover:border-accent/40 hover:text-accent-soft"
+              className="whitespace-nowrap rounded-xl border border-white/12 px-4 py-2.5 text-sm font-semibold text-frost transition hover:border-accent/40 hover:text-accent-soft"
             >
-              Panel login
+              {t("Panel login")}
             </a>
             <button
               onClick={open}
-              className="rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-accent-soft glow-orange"
+              className="whitespace-nowrap rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-accent-soft glow-orange"
             >
-              {`Start ${TRIAL_DAYS}-day demo`}
+              {t("Free demo")}
             </button>
             </>
           )}
         </div>
 
-        <div className="flex items-center gap-1 lg:hidden">
+        <div className="flex items-center gap-1 xl:hidden">
+        <LanguagePicker page={mode === "driver" ? "/driver" : "/"} />
         <ThemeToggle />
         <button
-          className="rounded-lg p-2 text-frost lg:hidden"
+          className="rounded-lg p-2 text-frost xl:hidden"
           onClick={() => setMobileOpen((v) => !v)}
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-label={mobileOpen ? t("Close menu") : t("Open menu")}
           aria-expanded={mobileOpen}
         >
           {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -129,7 +133,7 @@ export function Navbar({ mode = "service" }: { mode?: "service" | "driver" }) {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            className="glass-strong border-t border-white/10 lg:hidden"
+            className="glass-strong border-t border-white/10 xl:hidden"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
@@ -143,7 +147,7 @@ export function Navbar({ mode = "service" }: { mode?: "service" | "driver" }) {
                     onClick={() => setMobileOpen(false)}
                     className="block rounded-lg px-4 py-3 font-medium text-frost transition hover:bg-white/5"
                   >
-                    {l.label}
+                    {t(l.label)}
                   </a>
                 </li>
               ))}
@@ -151,7 +155,7 @@ export function Navbar({ mode = "service" }: { mode?: "service" | "driver" }) {
               {mode === "driver" ? (
                 <li className="mt-2">
                   <a href="/indir" onClick={() => setMobileOpen(false)} className="block w-full rounded-xl bg-accent px-5 py-3.5 text-center font-semibold text-white">
-                    Download free app
+                    {t("Download free app")}
                   </a>
                 </li>
               ) : (<>
@@ -161,7 +165,7 @@ export function Navbar({ mode = "service" }: { mode?: "service" | "driver" }) {
                   onClick={() => setMobileOpen(false)}
                   className="block w-full rounded-xl border border-white/12 px-5 py-3.5 text-center font-semibold text-frost"
                 >
-                  Panel login
+                  {t("Panel login")}
                 </a>
               </li>
               <li>
@@ -172,7 +176,7 @@ export function Navbar({ mode = "service" }: { mode?: "service" | "driver" }) {
                   }}
                   className="w-full rounded-xl bg-accent px-5 py-3.5 font-semibold text-white"
                 >
-                  {`Start ${TRIAL_DAYS}-day demo`}
+                  {t("Start {n}-day demo", { n: TRIAL_DAYS })}
                 </button>
               </li>
               </>)}

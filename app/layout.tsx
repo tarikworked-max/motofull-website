@@ -1,3 +1,6 @@
+import { headers } from "next/headers";
+import { DEFAULT_LANG, htmlLang, isLang, loadDict, type Lang } from "@/lib/i18n";
+import { I18nProvider } from "@/components/i18n-provider";
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
@@ -6,7 +9,7 @@ import { GoogleAnalytics } from "@/components/google-analytics";
 import { themeBootScript } from "@/lib/theme";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter" });
+const inter = Inter({ subsets: ["latin", "latin-ext", "cyrillic", "greek"], variable: "--font-inter" });
 const grotesk = Space_Grotesk({ subsets: ["latin", "latin-ext"], variable: "--font-grotesk" });
 
 const siteUrl = "https://www.motofull.com.tr";
@@ -67,9 +70,12 @@ const jsonLd = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const h = (await headers()).get("x-mf-lang");
+  const lang: Lang = isLang(h) ? h : DEFAULT_LANG;
+  const dict = await loadDict(lang);
   return (
-    <html lang="en" className={`light ${inter.variable} ${grotesk.variable}`} suppressHydrationWarning>
+    <html lang={htmlLang(lang)} className={`light ${inter.variable} ${grotesk.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
       </head>
@@ -78,8 +84,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <I18nProvider lang={lang} dict={dict}>
         {children}
         <StorageNotice />
+        </I18nProvider>
         <Analytics />
         <GoogleAnalytics />
       </body>

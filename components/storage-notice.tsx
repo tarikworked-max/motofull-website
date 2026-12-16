@@ -3,6 +3,7 @@
 import { ShieldCheck } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { readConsent, writeConsent } from "@/lib/consent";
+import { useT } from "./i18n-provider";
 
 /**
  * StorageNotice — tarayıcı depolaması BİLDİRİMİ (onay kapısı DEĞİL).
@@ -52,6 +53,7 @@ const STORAGE_KEY = "motofull_storage_notice";
 const TRANSITION_MS = 300;
 
 export function StorageNotice() {
+  const t = useT();
   /**
    * `mounted` = DOM'da mı · `closing` = kapanış geçişi oynuyor mu.
    *
@@ -114,9 +116,9 @@ export function StorageNotice() {
          bir bölge olarak duyurur. Uyarı (alert) DEĞİL — acil bir durum
          yok ve alert okumayı böler. */
       role="region"
-      aria-label="Cookie consent"
+      aria-label={t("Cookie consent")}
       className={[
-        "fixed inset-x-0 bottom-0 z-50 flex justify-center p-4 sm:p-6",
+        "fixed inset-x-0 bottom-0 z-[100] flex justify-center p-3 sm:p-6",
         /**
          * GİRİŞ ANİMASYONU YOK — BİLİNÇLİ.
          *
@@ -147,34 +149,32 @@ export function StorageNotice() {
 
         <p className="flex-1 text-sm leading-relaxed text-mist">
           <span className="font-semibold text-frost">
-            Can we measure your visit?
+            {t("Can we measure your visit?")}
           </span>{" "}
-          With your OK we use Google Analytics to see which pages help
-          workshops, with IP anonymised and no advertising use. Without it, only
-          the storage needed to run the site and cookieless visit counts.{" "}
+          {t("With your OK we use Google Analytics to see which pages help workshops, with IP anonymised and no advertising use. Without it, only the storage needed to run the site and cookieless visit counts.")}{" "}
           <a
             href="/cookie-policy"
             className="font-semibold text-accent-soft underline underline-offset-4 transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            Cookie policy
+            {t("Cookie policy")}
           </a>
           .
         </p>
 
-        <div className="flex shrink-0 gap-2">
+        <div className="grid shrink-0 grid-cols-2 gap-2 sm:flex">
           <button
             type="button"
             onClick={() => decide("denied")}
             className="rounded-full border border-white/20 px-5 py-2.5 text-sm font-semibold text-frost transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            Only necessary
+            {t("Only necessary")}
           </button>
           <button
             type="button"
             onClick={() => decide("granted")}
             className="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            Accept
+            {t("Accept")}
           </button>
         </div>
       </div>

@@ -7,6 +7,8 @@ import { Reveal, SectionHeading } from "./ui";
 import { company } from "@/lib/company";
 import { PLANS, TRIAL_DAYS, MARKET_CURRENCY, formatPrice, type Market } from "@/lib/pricing";
 import type { LivePricing } from "@/lib/livePricing";
+import { m } from "@/lib/i18n";
+import { useT, rich } from "./i18n-provider";
 
 /* --- Testimonials --- KALDIRILDI (kalici karar)
    Burada 15 KURGUSAL musteri gorusu vardi: uydurma isimler, uydurma
@@ -46,6 +48,7 @@ export function Pricing({ market = "EU", live }: { market?: Market; live?: LiveP
      (asagida `planCurrency`): sunucu bir paketin fiyatini baska bir
      birime dusurmus olabilir ve tutari ziyaretcinin pazar biriminde
      ETIKETLEMEK 99 EUR'yu "99 TL" gostermek demektir. */
+  const t = useT();
   const currency = live?.currency ?? MARKET_CURRENCY[market];
   const trialDays = live?.trialDays ?? TRIAL_DAYS;
   const campaign = live?.campaign ?? null;
@@ -63,18 +66,18 @@ export function Pricing({ market = "EU", live }: { market?: Market; live?: LiveP
       />
       <div className="relative mx-auto max-w-7xl px-5 lg:px-8">
         <SectionHeading
-          eyebrow="Plans"
+          eyebrow={t("Plans")}
           title={
             <>
-              One subscription. <span className="text-gradient">Everything included.</span>
+              {rich(t("One subscription. <b>Everything included.</b>"))}
             </>
           }
-          subtitle={`Work orders, OBD diagnosis, inventory, bookings and a mobile app in one subscription — no separate tools to pay for. Start with a free ${trialDays}-day demo, no card required.`}
+          subtitle={t("Work orders, OBD diagnosis, inventory, bookings and a mobile app in one subscription — no separate tools to pay for. Start with a free {n}-day demo, no card required.", { n: trialDays })}
         />
         {/* Onaylı ifade (Ara 2026). Mutlak "en ucuz" iddiası YOK —
             rakip karşılaştırmasıyla desteklenmeden yazılmaz. */}
         <p className="mx-auto mt-4 max-w-2xl text-center text-sm font-medium text-accent">
-          Found this scope for less? Tell us.
+          {t("Found the same features for less? Tell us.")}
         </p>
 
         {/* Kampanya rozeti. Sunucu kampanyayi YALNIZCA gecerliyse
@@ -127,12 +130,12 @@ export function Pricing({ market = "EU", live }: { market?: Market; live?: LiveP
                 >
                   {p.highlight && (
                     <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-accent px-4 py-1 text-xs font-bold text-white">
-                      Most popular
+                      {t("Most popular")}
                     </span>
                   )}
                   {isDemo && (
                     <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-emerald-500 px-4 py-1 text-xs font-bold text-white">
-                      Free
+                      {t("Free")}
                     </span>
                   )}
 
@@ -145,7 +148,7 @@ export function Pricing({ market = "EU", live }: { market?: Market; live?: LiveP
                   </span>
 
                   <h3 className="font-display text-2xl font-bold text-frost">{p.name}</h3>
-                  <p className="mt-1 text-sm text-mist">{p.tagline}</p>
+                  <p className="mt-1 text-sm text-mist">{t(p.tagline)}</p>
 
                   {/* Fiyat alani.
                       Demo ucretsiz; Pro'da ziyaretcinin pazarindaki tutar;
@@ -154,9 +157,9 @@ export function Pricing({ market = "EU", live }: { market?: Market; live?: LiveP
                     {isDemo ? (
                       <>
                         <span className="font-display text-3xl font-bold text-frost">
-                          Free for {trialDays} days
+                          {t("Free for {n} days", { n: trialDays })}
                         </span>
-                        <p className="mt-1.5 text-xs text-mist">No card required.</p>
+                        <p className="mt-1.5 text-xs text-mist">{t("No card required.")}</p>
                       </>
                     ) : monthly !== null ? (
                       <>
@@ -171,35 +174,35 @@ export function Pricing({ market = "EU", live }: { market?: Market; live?: LiveP
                         <span className="font-display text-4xl font-bold text-frost">
                           {formatPrice(monthly, planCurrency)}
                         </span>
-                        <span className="ml-1.5 text-sm text-mist">/ month</span>
+                        <span className="ml-1.5 text-sm text-mist">{t("/ month")}</span>
                         <p className="mt-1.5 text-xs text-mist">
-                          Billed monthly. Cancel anytime.
+                          {t("Billed monthly. Cancel anytime.")}
                         </p>
                       </>
                     ) : (
                       <>
                         <span className="font-display text-3xl font-bold text-frost">
-                          Contact us
+                          {t("Contact us")}
                         </span>
                         <p className="mt-1.5 text-xs text-mist">
-                          Tell us your workshop size and we will scope it with you.
+                          {t("Tell us your workshop size and we will scope it with you.")}
                         </p>
                       </>
                     )}
                   </div>
 
                   <ul className="mt-6 space-y-1.5 border-y border-white/10 py-4 text-xs text-mist">
-                    <li>{p.limits.customers}</li>
-                    <li>{p.limits.records}</li>
-                    <li>{p.limits.ai}</li>
-                    <li>{p.limits.users}</li>
+                    <li>{t(p.limits.customers)}</li>
+                    <li>{t(p.limits.records)}</li>
+                    <li>{t(p.limits.ai)}</li>
+                    <li>{t(p.limits.users)}</li>
                   </ul>
 
                   <ul className="mt-5 flex-1 space-y-3">
                     {p.features.map((f) => (
                       <li key={f} className="flex items-start gap-2.5 text-sm text-frost">
                         <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-accent" />
-                        {f}
+                        {t(f)}
                       </li>
                     ))}
                   </ul>
@@ -209,7 +212,7 @@ export function Pricing({ market = "EU", live }: { market?: Market; live?: LiveP
                       href={`${company.panelUrl}/demo-kayit`}
                       className="mt-8 block w-full rounded-xl bg-accent px-6 py-3.5 text-center font-semibold text-white transition hover:bg-accent-soft"
                     >
-                      {`Start ${TRIAL_DAYS}-day demo`}
+                      {t("Start {n}-day demo", { n: TRIAL_DAYS })}
                     </a>
                   ) : (
                     /* ÜCRETLİ PAKET → SİTEDEKİ /abonelik SAYFASI.
@@ -222,7 +225,7 @@ export function Pricing({ market = "EU", live }: { market?: Market; live?: LiveP
                       href="/abonelik"
                       className="mt-8 block w-full rounded-xl bg-accent px-6 py-3.5 text-center font-semibold text-white transition hover:bg-accent-soft"
                     >
-                      Subscribe
+                      {t("Subscribe")}
                     </a>
                   )}
                 </div>
@@ -232,7 +235,7 @@ export function Pricing({ market = "EU", live }: { market?: Market; live?: LiveP
         </div>
 
         <p className="mt-10 text-center text-sm text-mist">
-          Every paid plan starts with the same free {TRIAL_DAYS}-day demo.
+          {t("Every paid plan starts with the same free {n}-day demo.", { n: TRIAL_DAYS })}
         </p>
       </div>
     </section>
@@ -244,73 +247,74 @@ export function Pricing({ market = "EU", live }: { market?: Market; live?: LiveP
    Desteklenmeyen ozellik vaadi verilmez. */
 const faqs = [
   {
-    q: "Who is MotoFull for?",
-    a: "Motorcycle workshops and service centres — from a single-bay independent shop to a multi-location business. It is built around motorcycle servicing specifically, not adapted from generic car garage software.",
+    q: m("Who is MotoFull for?"),
+    a: m("Motorcycle workshops and service centres — from a single-bay independent shop to a multi-location business. It is built around motorcycle servicing specifically, not adapted from generic car garage software."),
   },
   {
-    q: "Can a small workshop use it?",
-    a: "Yes. A one or two person workshop can use the same customer records, work orders and service history as a larger shop. There is no minimum team size.",
+    q: m("Can a small workshop use it?"),
+    a: m("Yes. A one or two person workshop can use the same customer records, work orders and service history as a larger shop. There is no minimum team size."),
   },
   {
-    q: "Can I use MotoFull on a tablet?",
-    a: "Yes. The panel is web based and responsive, so technicians can use it on a tablet at the bench instead of walking back to a desktop.",
+    q: m("Can I use MotoFull on a tablet?"),
+    a: m("Yes. The panel is web based and responsive, so technicians can use it on a tablet at the bench instead of walking back to a desktop."),
   },
   {
-    q: "Can I add a motorcycle that is not in the catalogue?",
-    a: "Yes. The built-in catalogue is a starting point, but you can record any motorcycle manually with its own details, and it will still carry full service history.",
+    q: m("Can I add a motorcycle that is not in the catalogue?"),
+    a: m("Yes. The built-in catalogue is a starting point, but you can record any motorcycle manually with its own details, and it will still carry full service history."),
   },
   {
-    q: "Can I find a returning customer quickly?",
-    a: "Yes. You can search by customer name, phone number or vehicle and open their previous work without re-entering their details.",
+    q: m("Can I find a returning customer quickly?"),
+    a: m("Yes. You can search by customer name, phone number or vehicle and open their previous work without re-entering their details."),
   },
   {
-    q: "How long is the demo?",
-    a: `The demo runs for ${TRIAL_DAYS} days and does not require a card. It opens with sample workshop data so you can see how MotoFull behaves before entering anything real.`,
+    q: m("How long is the demo?"),
+    a: m("The demo runs for {n} days and does not require a card. It opens with sample workshop data so you can see how MotoFull behaves before entering anything real."),
   },
   {
-    q: `What happens after the ${TRIAL_DAYS} days?`,
-    a: "Your demo access becomes restricted, but your data is not deleted automatically. If you continue on a paid plan, you keep what you entered.",
+    q: m("What happens after the {n} days?"),
+    a: m("Your demo access becomes restricted, but your data is not deleted automatically. If you continue on a paid plan, you keep what you entered."),
   },
   {
-    q: "Is my customer data isolated from other workshops?",
-    a: "Yes. Each workshop is a separate tenant and data is scoped to that tenant. One workshop cannot see another workshop's customers, vehicles or records.",
+    q: m("Is my customer data isolated from other workshops?"),
+    a: m("Yes. Each workshop has a separate account and its data belongs only to that account. One workshop cannot see another workshop's customers, vehicles or records."),
   },
   {
-    q: "Can MotoFull be used outside Turkey?",
-    a: "Yes. MotoFull is designed for motorcycle service businesses in any country. The public site and product interface are available in English.",
+    q: m("Can MotoFull be used outside Turkey?"),
+    a: m("Yes. MotoFull is designed for motorcycle service businesses in any country. The website, the panel and the mobile app are available in 21 languages."),
   },
   {
-    q: "Does MotoFull handle inventory?",
-    a: "Yes. You can track parts and stock, and link parts used to the work order they were consumed on.",
+    q: m("Does MotoFull handle inventory?"),
+    a: m("Yes. You can track parts and stock, and link parts used to the work order they were consumed on."),
   },
   {
-    q: "Does MotoFull support multiple technicians?",
-    a: "Yes. Multiple users can work in the same workshop account, and work orders show who is handling which job. The number of users depends on your plan.",
+    q: m("Does MotoFull support multiple technicians?"),
+    a: m("Yes. Multiple users can work in the same workshop account, and work orders show who is handling which job. The number of users depends on your plan."),
   },
   {
-    q: "What are the AI features?",
-    a: "MotoFull includes an AI assistant and OBD/ECU fault-code support that suggest where to look first during diagnosis. It is a decision aid for the technician, not an automatic repair decision.",
+    q: m("What are the AI features?"),
+    a: m("MotoFull includes an AI assistant and OBD/ECU fault-code support that suggest where to look first during diagnosis. It is a decision aid for the technician, not an automatic repair decision."),
   },
   {
-    q: "Can I manage full service history?",
-    a: "Yes. Every service record stays attached to the motorcycle, so the next technician can see what was done previously before opening the job.",
+    q: m("Can I manage full service history?"),
+    a: m("Yes. Every service record stays attached to the motorcycle, so the next technician can see what was done previously before opening the job."),
   },
   {
-    q: "Do my customers get notified when work is finished?",
-    a: "Yes. MotoFull can generate a public tracking link so customers can check the status of their motorcycle themselves instead of calling the workshop.",
+    q: m("Do my customers get notified when work is finished?"),
+    a: m("Yes. MotoFull can generate a public tracking link so customers can check the status of their motorcycle themselves instead of calling the workshop."),
   },
 ];
 
 export function FAQ() {
+  const t = useT();
   const [openIdx, setOpenIdx] = useState<number | null>(0);
   return (
     <section id="sss" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-3xl px-5 lg:px-8">
         <SectionHeading
-          eyebrow="FAQ"
+          eyebrow={t("FAQ")}
           title={
             <>
-              Frequently asked <span className="text-gradient">questions</span>
+              {rich(t("Frequently asked <b>questions</b>"))}
             </>
           }
         />
@@ -325,7 +329,7 @@ export function FAQ() {
                     aria-expanded={isOpen}
                     className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
                   >
-                    <span className="font-display font-semibold text-frost">{f.q}</span>
+                    <span className="font-display font-semibold text-frost">{t(f.q, { n: TRIAL_DAYS })}</span>
                     <ChevronDown
                       className={`h-5 w-5 shrink-0 text-accent transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
                     />
@@ -338,7 +342,7 @@ export function FAQ() {
                         exit={{ height: 0, opacity: 0 }}
                         transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                       >
-                        <p className="px-6 pb-6 leading-relaxed text-mist">{f.a}</p>
+                        <p className="px-6 pb-6 leading-relaxed text-mist">{t(f.a, { n: TRIAL_DAYS })}</p>
                       </motion.div>
                     )}
                   </AnimatePresence>

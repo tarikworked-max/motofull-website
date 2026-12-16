@@ -1,21 +1,19 @@
 import type { Metadata } from "next";
+import { m } from "@/lib/i18n";
+import { localizedMetadata } from "@/lib/i18n-server";
 import { DemoProvider } from "@/components/demo-modal";
 import { Navbar } from "@/components/navbar";
 import { DriverDownload, DriverFeatures, DriverHero, DriverShowcase, DriverStickyCTA } from "@/components/driver";
 import { Footer } from "@/components/contact-footer";
 import { ScrollProgress } from "@/components/ui";
 
-export const metadata: Metadata = {
-  title: "MotoFull Driver — Free app for motorcycle riders",
-  description:
-    "Maintenance reminders, documents, expenses, an AI assistant, workshop finder and SOS road help for your motorcycle. Free on iPhone and Android.",
-  alternates: { canonical: "/driver" },
-  openGraph: {
-    title: "MotoFull Driver — Free app for motorcycle riders",
-    description: "Your motorcycle, in your pocket. Free on the App Store and Google Play.",
-    url: "/driver",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return localizedMetadata(
+    "/driver",
+    m("MotoFull Driver — Free app for motorcycle riders"),
+    m("Maintenance reminders, documents, expenses, an AI assistant, workshop finder and SOS road help for your motorcycle. Free on iPhone and Android."),
+  );
+}
 
 export default function DriverPage() {
   return (

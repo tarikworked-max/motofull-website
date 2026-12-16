@@ -1,3 +1,4 @@
+import { m } from './i18n';
 /**
  * contact.ts — Public iletişim/lead gönderiminin TEK kaynağı.
  *
@@ -48,7 +49,7 @@ export async function submitContactRequest(input: ContactInput): Promise<Contact
     return {
       ok: false,
       reason: 'not-configured',
-      message: 'The contact form is not connected yet.',
+      message: m('The contact form is not connected yet.'),
     };
   }
 
@@ -59,10 +60,10 @@ export async function submitContactRequest(input: ContactInput): Promise<Contact
   // İstemci tarafı ön kontrol — sunucu doğrulamasının YERİNE geçmez,
   // yalnızca gereksiz isteği ve rate-limit tüketimini önler.
   if (!fullName) {
-    return { ok: false, reason: 'invalid', message: 'Please enter your name.' };
+    return { ok: false, reason: 'invalid', message: m('Please enter your name.') };
   }
   if (!email && !phone) {
-    return { ok: false, reason: 'invalid', message: 'Please enter an email address or a phone number.' };
+    return { ok: false, reason: 'invalid', message: m('Please enter an email address or a phone number.') };
   }
 
   const workshop = (input.workshop || '').trim();
@@ -90,7 +91,7 @@ export async function submitContactRequest(input: ContactInput): Promise<Contact
       return {
         ok: false,
         reason: 'rate-limited',
-        message: 'Too many requests from this connection. Please try again in a little while.',
+        message: m('Too many requests from this connection. Please try again in a little while.'),
       };
     }
 
@@ -105,7 +106,7 @@ export async function submitContactRequest(input: ContactInput): Promise<Contact
     return {
       ok: false,
       reason: 'network',
-      message: 'We could not reach the server. Please check your connection and try again.',
+      message: m('We could not reach the server. Please check your connection and try again.'),
     };
   }
 }

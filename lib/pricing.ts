@@ -1,3 +1,4 @@
+import { m } from './i18n';
 /**
  * pricing.ts — Paket ve fiyat tanımlarının TEK kaynağı.
  *
@@ -110,8 +111,8 @@ export function marketFromCountry(country?: string | null): Market {
 export const PLANS: Plan[] = [
   {
     id: 'demo',
-    name: 'Demo',
-    tagline: 'Try MotoFull with sample workshop data',
+    name: m('Demo'),
+    tagline: m('Try MotoFull with sample workshop data'),
     price: null, // ucretsiz
     /**
      * Demo kapsami ACIKCA yazilir. "Sinirli deneme" gibi mugalak bir
@@ -119,14 +120,14 @@ export const PLANS: Plan[] = [
      * onceden gorunurse limit bir kisitlama degil, bilinen bir sinir olur.
      */
     features: [
-      'Full panel access for 7 days',
-      'Opens with sample customers, motorcycles and work orders',
-      'Work orders and service records',
-      'Catalogue access limited to 40 motorcycle models',
-      'OBD diagnostics: 3 sessions',
-      'Inventory: up to 3 items',
-      'Service templates: up to 2',
-      'No card required',
+      m('Full panel access for 7 days'),
+      m('Opens with sample customers, motorcycles and work orders'),
+      m('Work orders and service records'),
+      m('Catalogue access limited to 40 motorcycle models'),
+      m('OBD diagnostics: 3 sessions'),
+      m('Inventory: up to 3 items'),
+      m('Service templates: up to 2'),
+      m('No card required'),
     ],
     /**
      * Sayilar backend/src/models/Tenant.js -> PLAN_DEFAULTS.demo ile
@@ -134,16 +135,16 @@ export const PLANS: Plan[] = [
      * sunucunun uyguladigi kapsam birbirini tutmaz.
      */
     limits: {
-      customers: '5 customers',
-      records: '50 work orders / month',
-      ai: '10 AI analyses / month',
-      users: '1 user',
+      customers: m('5 customers'),
+      records: m('50 work orders / month'),
+      ai: m('10 AI analyses / month'),
+      users: m('1 user'),
     },
   },
   {
     id: 'pro',
-    name: 'Pro',
-    tagline: 'For growing, multi-user workshops',
+    name: m('Pro'),
+    tagline: m('For growing, multi-user workshops'),
     highlight: true,
     /**
      * Yillik fiyat = aylik x 10 (iki ay bedava). Bu oran pazarlama
@@ -157,31 +158,31 @@ export const PLANS: Plan[] = [
       GBP: { monthly: 109, yearly: 1090 },
     },
     features: [
-      'Unlimited customers, work orders and users',
-      'OBD/ECU fault diagnosis',
-      'AI assistant and document reading',
-      'Voice work-order entry',
-      'Service templates',
-      'Advanced reports',
-      'Priority support',
+      m('Unlimited customers, work orders and users'),
+      m('OBD/ECU fault diagnosis'),
+      m('AI assistant and document reading'),
+      m('Voice work-order entry'),
+      m('Service templates'),
+      m('Advanced reports'),
+      m('Priority support'),
     ],
-    limits: { customers: 'Unlimited customers', records: 'Unlimited work orders', ai: 'Unlimited AI analyses', users: 'Unlimited users' },
+    limits: { customers: m('Unlimited customers'), records: m('Unlimited work orders'), ai: m('Unlimited AI analyses'), users: m('Unlimited users') },
   },
   {
     id: 'enterprise',
-    name: 'Enterprise',
-    tagline: 'For multi-location chains and dealers',
+    name: m('Enterprise'),
+    tagline: m('For multi-location chains and dealers'),
     price: null, // teklif usulü
     features: [
-      'Everything in Pro',
-      'Unlimited customers, work orders and users',
-      'Multi-location management',
-      'Custom integrations',
-      'Onboarding and data migration support',
-      'Dedicated service level agreement (SLA)',
-      'Named account manager',
+      m('Everything in Pro'),
+      m('Unlimited customers, work orders and users'),
+      m('Multi-location management'),
+      m('Custom integrations'),
+      m('Onboarding and data migration support'),
+      m('Dedicated service level agreement (SLA)'),
+      m('Dedicated account manager'),
     ],
-    limits: { customers: 'Unlimited', records: 'Unlimited', ai: 'Unlimited', users: 'Unlimited' },
+    limits: { customers: m('Unlimited'), records: m('Unlimited'), ai: m('Unlimited'), users: m('Unlimited') },
   },
 ];
 

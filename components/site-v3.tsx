@@ -25,6 +25,8 @@ import { useEffect, useRef, useState } from "react";
 import { useDemo } from "./demo-modal";
 import { Magnetic, Reveal, SectionHeading } from "./ui";
 import { TRIAL_DAYS } from "@/lib/pricing";
+import { m } from "@/lib/i18n";
+import { useT, rich } from "./i18n-provider";
 
 /* ───────────────────────── Ortak parçalar ───────────────────────── */
 
@@ -70,9 +72,10 @@ export function SpeedLines() {
 
 /* ───────────────────────── 1. Hero ───────────────────────── */
 
-const ROTATING = ["workshop.", "rental fleet.", "service team."];
+const ROTATING = [m("Run your motorcycle <b>workshop.</b>"), m("Run your motorcycle <b>rental fleet.</b>"), m("Run your motorcycle <b>service team.</b>")];
 
 export function HeroV3({ offerBadge = null }: { offerBadge?: string | null }) {
+  const t = useT();
   const { open } = useDemo();
   const [w, setW] = useState(0);
   useEffect(() => {
@@ -104,24 +107,23 @@ export function HeroV3({ offerBadge = null }: { offerBadge?: string | null }) {
             initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
             className="glass mb-6 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm text-mist"
           >
-            <Bike className="h-4 w-4 text-accent" /> Service management software for motorcycles
+            <Bike className="h-4 w-4 text-accent" /> {t("Service management software for motorcycles")}
           </motion.span>
 
           <motion.h1
             initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1 }}
             className="font-display text-4xl font-bold leading-[1.08] tracking-tight text-frost sm:text-6xl lg:text-7xl"
           >
-            Run your motorcycle
-            <br />
-            <span className="relative mt-1 inline-flex h-[1.15em] w-full items-center justify-center overflow-hidden">
-              {ROTATING.map((t, i) => (
+            {/* Tüm cümleler aynı ızgara hücresinde: yükseklik en uzun çeviriye göre, kayma yok. */}
+            <span className="grid">
+              {ROTATING.map((rw, i) => (
                 <motion.span
-                  key={t} aria-hidden={i !== w} initial={false}
-                  animate={i === w ? { opacity: 1, x: "0%", filter: "blur(0px)" } : { opacity: 0, x: i < w ? "-40%" : "40%", filter: "blur(8px)" }}
-                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                  className="text-gradient absolute whitespace-nowrap"
+                  key={rw} aria-hidden={i !== w} initial={false}
+                  animate={i === w ? { opacity: 1, y: 0 } : { opacity: 0, y: i < w ? -18 : 18 }}
+                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                  className="[grid-area:1/1] text-balance"
                 >
-                  {t}
+                  {rich(t(rw))}
                 </motion.span>
               ))}
             </span>
@@ -131,8 +133,7 @@ export function HeroV3({ offerBadge = null }: { offerBadge?: string | null }) {
             initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2 }}
             className="mt-6 max-w-2xl text-lg leading-relaxed text-mist sm:text-xl"
           >
-            Work orders, customers and bikes, quotes, parts, appointments and service history — in one place,
-            on the desk and on your phone. Riders get a live status link on WhatsApp instead of calling you.
+            {t("Work orders, customers and bikes, quotes, parts, appointments and service history — in one place, on the desk and on your phone. Riders get a live status link on WhatsApp instead of calling you.")}
           </motion.p>
 
           <motion.div
@@ -141,26 +142,26 @@ export function HeroV3({ offerBadge = null }: { offerBadge?: string | null }) {
           >
             <Magnetic>
               <button onClick={open} className="pulse-ring glow-orange group relative flex items-center gap-2 rounded-2xl bg-accent px-8 py-4 text-base font-semibold text-white transition hover:bg-accent-soft">
-                Start free {TRIAL_DAYS}-day demo
+                {t("Start free {n}-day demo", { n: TRIAL_DAYS })}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </button>
             </Magnetic>
             <a href="#fiyatlar" className="glass flex items-center gap-2 rounded-2xl px-7 py-4 text-base font-medium text-frost transition hover:bg-white/8">
-              See pricing
+              {t("See pricing")}
             </a>
           </motion.div>
           <p className="mt-4 flex items-center gap-2 text-sm text-mist">
-            <ShieldCheck className="h-4 w-4 text-emerald-400" /> No card required. Cancel nothing.
+            <ShieldCheck className="h-4 w-4 text-emerald-400" /> {t("No card required. Nothing to cancel.")}
           </p>
         </div>
 
         <div ref={ref} className="relative mx-auto mt-14 max-w-5xl [perspective:1600px]">
           <div className="absolute inset-x-10 -top-6 h-full rounded-3xl bg-accent/20 blur-3xl" aria-hidden="true" />
           <motion.div style={{ rotateX, scale, transformOrigin: "50% 0%" }}>
-            <BrowserFrame src="/screens/dashboard.webp" alt="MotoFull panel dashboard with open jobs, revenue and recent repairs" priority />
+            <BrowserFrame src="/screens/dashboard.webp" alt={t("MotoFull panel dashboard with open jobs, revenue and recent repairs")} priority />
           </motion.div>
           <motion.div style={{ y: phoneY }} className="absolute -bottom-10 -right-4 hidden w-44 md:block lg:-right-16 lg:w-52">
-            <Phone src="/screens/mobile-home.webp" alt="MotoFull mobile app home screen" />
+            <Phone src="/screens/mobile-home.webp" alt={t("MotoFull mobile app home screen")} />
           </motion.div>
         </div>
       </div>
@@ -171,24 +172,25 @@ export function HeroV3({ offerBadge = null }: { offerBadge?: string | null }) {
 /* ───────────────────────── 2. Kimin için ───────────────────────── */
 
 export function Audience() {
+  const t = useT();
   const cards = [
     {
       icon: Wrench,
-      title: "Motorcycle service workshops",
-      text: "Open a job in seconds, track it on a board from waiting to delivered, send quotes and PDF reports, and keep every bike's history by plate and mileage.",
-      points: ["Work orders & invoices", "Quotes the rider approves online", "Parts that come off stock"],
+      title: t("Motorcycle service workshops"),
+      text: t("Open a job in seconds, track it on a board from waiting to delivered, send quotes and PDF reports, and keep every bike's history by plate and mileage."),
+      points: [t("Work orders & invoices"), t("Quotes the rider approves online"), t("Parts deducted from stock automatically")],
     },
     {
       icon: KeyRound,
-      title: "Rental fleets & tour operators",
-      text: "Keep the full service history of every bike in the fleet, see which machine is in the workshop, and get reminded before maintenance is due — not after a breakdown.",
-      points: ["History per bike and plate", "Maintenance reminders", "Team access from phone and desk"],
+      title: t("Rental fleets & tour operators"),
+      text: t("Keep the full service history of every bike in the fleet, see which machine is in the workshop, and get reminded before maintenance is due — not after a breakdown."),
+      points: [t("History per bike and plate"), t("Maintenance reminders"), t("Team access from phone and desk")],
     },
   ];
   return (
     <section id="kimin-icin" className="relative py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        <SectionHeading eyebrow="Who it's for" title={<>Built for people who <span className="text-gradient">keep bikes running</span></>} />
+        <SectionHeading eyebrow={t("Who it's for")} title={<>{rich(t("Built for people who <b>keep bikes running</b>"))}</>} />
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           {cards.map((c, i) => (
             <Reveal key={c.title} delay={i * 0.1}>
@@ -219,16 +221,17 @@ export function Audience() {
 /* ───────────────────────── 3. Ürün turu ───────────────────────── */
 
 const TOUR = [
-  { id: "board", icon: ClipboardList, title: "Job board", text: "Every job on one board: waiting, in progress, on hold, ready, delivered. Drag a card to move it — the rider's status link updates too.", src: "/screens/board.webp" },
-  { id: "wo", icon: FileText, title: "Work order & quote", text: "Find the customer by phone or plate, add parts and labour, and the total adds up with tax. Create a PDF report or send a quote the rider can approve online.", src: "/screens/work-order.webp" },
-  { id: "cust", icon: Users, title: "Customers & bikes", text: "Search by name, phone or plate. Each customer keeps their motorcycles, contact details and full service history. Import or export anytime.", src: "/screens/customers.webp" },
-  { id: "appt", icon: CalendarCheck, title: "Appointments", text: "Your appointment book in list or week view, with one-tap reminders. Riders can also book through your own public booking page.", src: "/screens/appointments.webp" },
-  { id: "obd", icon: Cpu, title: "OBD diagnostics", text: "Enter fault codes or the rider's complaint, pick the motorcycle from the catalogue, and get likely causes as an ordered checklist. A decision aid — the technician decides.", src: "/screens/obd.webp" },
-  { id: "dash", icon: LayoutDashboard, title: "Daily dashboard", text: "Open jobs, bikes ready for pickup, today's revenue, maintenance calls due, low stock and unpaid jobs — the day at a glance.", src: "/screens/dashboard.webp" },
+  { id: "board", icon: ClipboardList, title: m("Job board"), text: m("Every job on one board: waiting, in progress, on hold, ready, delivered. Drag a card to move it — the rider's status link updates too."), src: "/screens/board.webp" },
+  { id: "wo", icon: FileText, title: m("Work order & quote"), text: m("Find the customer by phone or plate, add parts and labour, and the total adds up with tax. Create a PDF report or send a quote the rider can approve online."), src: "/screens/work-order.webp" },
+  { id: "cust", icon: Users, title: m("Customers & bikes"), text: m("Search by name, phone or plate. Each customer keeps their motorcycles, contact details and full service history. Import or export anytime."), src: "/screens/customers.webp" },
+  { id: "appt", icon: CalendarCheck, title: m("Appointments"), text: m("Your appointment book in list or week view, with one-tap reminders. Riders can also book through your own public booking page."), src: "/screens/appointments.webp" },
+  { id: "obd", icon: Cpu, title: m("OBD diagnostics"), text: m("Enter fault codes or the rider's complaint, pick the motorcycle from the catalogue, and get likely causes as an ordered checklist. A decision aid — the technician decides."), src: "/screens/obd.webp" },
+  { id: "dash", icon: LayoutDashboard, title: m("Daily dashboard"), text: m("Open jobs, bikes ready for pickup, today's revenue, maintenance calls due, low stock and unpaid jobs — the day at a glance."), src: "/screens/dashboard.webp" },
 ];
 const TOUR_MS = 6000;
 
 export function ProductTourV3() {
+  const t = useT();
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   useEffect(() => {
@@ -243,29 +246,29 @@ export function ProductTourV3() {
       <div className="aurora aurora-slow right-[-160px] top-[120px] h-[420px] w-[420px] bg-electric/10" aria-hidden="true" />
       <div className="relative mx-auto max-w-7xl px-5 lg:px-8">
         <SectionHeading
-          eyebrow="Real screens"
-          title={<>This is the panel. <span className="text-gradient">Not a mock-up.</span></>}
-          subtitle="Screenshots from MotoFull with demo data. Pick a screen or let it ride."
+          eyebrow={t("Real screens")}
+          title={<>{rich(t("This is the panel. <b>Not a mock-up.</b>"))}</>}
+          subtitle={t("Screenshots from MotoFull with demo data. Pick a screen or let it play.")}
         />
         <div className="mt-12 grid items-start gap-8 lg:grid-cols-[340px_1fr]" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
           <div className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0">
-            {TOUR.map((t, k) => {
+            {TOUR.map((tt, k) => {
               const active = k === i;
               return (
                 <button
-                  key={t.id} onClick={() => setI(k)}
+                  key={tt.id} onClick={() => setI(k)}
                   className={`relative min-w-[220px] overflow-hidden rounded-2xl p-4 text-left transition lg:min-w-0 ${active ? "glass-strong border-accent/40 shadow-lg" : "hover:bg-white/5"}`}
                 >
                   <div className="flex items-center gap-3">
                     <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${active ? "bg-accent text-white" : "bg-accent/10 text-accent"}`}>
-                      <t.icon className="h-[18px] w-[18px]" />
+                      <tt.icon className="h-[18px] w-[18px]" />
                     </span>
-                    <span className="font-semibold text-frost">{t.title}</span>
+                    <span className="font-semibold text-frost">{t(tt.title)}</span>
                   </div>
                   <AnimatePresence initial={false}>
                     {active && (
                       <motion.p initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="mt-2 text-sm leading-relaxed text-mist">
-                        {t.text}
+                        {t(tt.text)}
                       </motion.p>
                     )}
                   </AnimatePresence>
@@ -294,7 +297,7 @@ export function ProductTourV3() {
                 exit={{ opacity: 0, x: -40, scale: 0.98 }}
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               >
-                <BrowserFrame src={cur.src} alt={`MotoFull ${cur.title} screen`} />
+                <BrowserFrame src={cur.src} alt={`MotoFull — ${t(cur.title)}`} />
               </motion.div>
             </AnimatePresence>
           </div>
@@ -307,30 +310,31 @@ export function ProductTourV3() {
 /* ───────────────────────── 4. Özellik ızgarası ───────────────────────── */
 
 const FEATURES = [
-  { icon: ClipboardList, t: "Work orders & invoices", d: "Parts, labour and tax add up automatically. Status flow from waiting to delivered." },
-  { icon: FileText, t: "PDF reports & quotes", d: "One-tap PDF service report. Send a quote; the rider approves or declines from a link." },
-  { icon: MessageCircle, t: "WhatsApp tracking link", d: "Share a status link or QR code by WhatsApp or SMS. Riders see progress and photos without calling." },
-  { icon: Users, t: "Customer & bike records", d: "Unlimited bikes per customer, searchable by plate, phone or name, with full history." },
-  { icon: CalendarCheck, t: "Appointments & online booking", d: "Appointment book with reminders, plus a public booking page for your shop." },
-  { icon: BellRing, t: "Maintenance reminders", d: "See which riders are due for service and call them back before they go elsewhere." },
-  { icon: Boxes, t: "Parts & inventory", d: "Stock levels, low-stock alerts, barcode lookup and a reorder list." },
-  { icon: Cpu, t: "OBD & AI diagnosis", d: "Fault codes and complaints turned into an ordered check list, with a motorcycle catalogue behind it." },
-  { icon: Layers, t: "Service templates", d: "Ready service packages — oil service, chain kit, tyres — added to a job in one tap." },
-  { icon: UserCog, t: "Team & roles", d: "Add staff, assign technicians and filter to “my jobs”." },
-  { icon: Smartphone, t: "Mobile app + desktop", d: "iOS/Android app for the workshop floor, desktop app for the front desk, synced live." },
-  { icon: Globe2, t: "21 languages", d: "The panel and the mobile app work in 21 languages." },
-  { icon: Download, t: "Your data stays yours", d: "Export customers and service records as CSV (opens in Excel) whenever you like." },
-  { icon: QrCode, t: "QR on every job", d: "Scan a job's QR from the phone to open it on the spot." },
+  { icon: ClipboardList, t: m("Work orders & invoices"), d: m("Parts, labour and tax add up automatically. Status flow from waiting to delivered.") },
+  { icon: FileText, t: m("PDF reports & quotes"), d: m("One-tap PDF service report. Send a quote; the rider approves or declines from a link.") },
+  { icon: MessageCircle, t: m("WhatsApp tracking link"), d: m("Share a status link or QR code by WhatsApp or SMS. Riders see progress and photos without calling.") },
+  { icon: Users, t: m("Customer & bike records"), d: m("Unlimited bikes per customer, searchable by plate, phone or name, with full history.") },
+  { icon: CalendarCheck, t: m("Appointments & online booking"), d: m("Appointment book with reminders, plus a public booking page for your shop.") },
+  { icon: BellRing, t: m("Maintenance reminders"), d: m("See which riders are due for service and call them back before they go elsewhere.") },
+  { icon: Boxes, t: m("Parts & inventory"), d: m("Stock levels, low-stock alerts, barcode lookup and a reorder list.") },
+  { icon: Cpu, t: m("OBD & AI diagnosis"), d: m("Fault codes and complaints turned into an ordered check list, with a motorcycle catalogue behind it.") },
+  { icon: Layers, t: m("Service templates"), d: m("Ready service packages — oil service, chain kit, tyres — added to a job in one tap.") },
+  { icon: UserCog, t: m("Team & roles"), d: m("Add staff, assign technicians and filter to “my jobs”.") },
+  { icon: Smartphone, t: m("Mobile app + desktop"), d: m("iOS/Android app for the workshop floor, desktop app for the front desk, synced live.") },
+  { icon: Globe2, t: m("21 languages"), d: m("The panel and the mobile app work in 21 languages.") },
+  { icon: Download, t: m("Your data stays yours"), d: m("Export customers and service records as CSV (opens in Excel) whenever you like.") },
+  { icon: QrCode, t: m("QR on every job"), d: m("Scan a job's QR from the phone to open it on the spot.") },
 ];
 
 export function FeatureGridV3() {
+  const t = useT();
   return (
     <section id="ozellikler" className="relative py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <SectionHeading
-          eyebrow="Everything included"
-          title={<>What MotoFull <span className="text-gradient">does for you</span></>}
-          subtitle="Every plan feature below is live in the product today."
+          eyebrow={t("Everything included")}
+          title={<>{rich(t("What MotoFull <b>does for you</b>"))}</>}
+          subtitle={t("Every plan feature below is live in the product today.")}
         />
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {FEATURES.map((f, k) => (
@@ -339,8 +343,8 @@ export function FeatureGridV3() {
                 <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-accent/10 text-accent transition group-hover:scale-110 group-hover:rotate-[-6deg] group-hover:bg-accent group-hover:text-white">
                   <f.icon className="h-5 w-5" />
                 </span>
-                <h3 className="font-semibold text-frost">{f.t}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-mist">{f.d}</p>
+                <h3 className="font-semibold text-frost">{t(f.t)}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-mist">{t(f.d)}</p>
               </div>
             </Reveal>
           ))}
@@ -353,6 +357,7 @@ export function FeatureGridV3() {
 /* ───────────────────────── 5. Mobil ───────────────────────── */
 
 export function MobileV3() {
+  const t = useT();
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y1 = useTransform(scrollYProgress, [0, 1], [60, -60]);
@@ -363,13 +368,13 @@ export function MobileV3() {
         <div>
           <SectionHeading
             align="left"
-            eyebrow="Mobile app"
-            title={<>The workshop <span className="text-gradient">in your pocket</span></>}
-            subtitle="The same data as the panel, on iOS and Android. Open a work order next to the bike, move it along, send the report and the tracking link from the floor."
+            eyebrow={t("Mobile app")}
+            title={<>{rich(t("The workshop <b>in your pocket</b>"))}</>}
+            subtitle={t("The same data as the panel, on iOS and Android. Open a work order next to the bike, move it along, send the report and the tracking link from the floor.")}
           />
           <Reveal delay={0.1}>
             <ul className="mt-8 space-y-3">
-              {["New work order, QR scan and appointment from the home screen", "Status steps: waiting → in progress → completed → delivered", "PDF service report and WhatsApp tracking link in one tap", "Read OBD codes into the job record"].map((p) => (
+              {[t("New work order, QR scan and appointment from the home screen"), t("Status steps: waiting → in progress → completed → delivered"), t("PDF service report and WhatsApp tracking link in one tap"), t("Read OBD codes into the job record")].map((p) => (
                 <li key={p} className="flex items-start gap-3 text-frost">
                   <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" /> {p}
                 </li>
@@ -378,8 +383,8 @@ export function MobileV3() {
           </Reveal>
         </div>
         <div ref={ref} className="relative flex h-[560px] justify-center gap-6">
-          <motion.div style={{ y: y1 }} className="w-56 sm:w-60"><Phone src="/screens/mobile-home.webp" alt="MotoFull mobile home" /></motion.div>
-          <motion.div style={{ y: y2 }} className="w-56 sm:w-60"><Phone src="/screens/mobile-job.webp" alt="MotoFull mobile job with PDF report and tracking link" /></motion.div>
+          <motion.div style={{ y: y1 }} className="w-56 sm:w-60"><Phone src="/screens/mobile-home.webp" alt={t("MotoFull mobile app home screen")} /></motion.div>
+          <motion.div style={{ y: y2 }} className="w-56 sm:w-60"><Phone src="/screens/mobile-job.webp" alt={t("MotoFull mobile job with PDF report and tracking link")} /></motion.div>
         </div>
       </div>
     </section>
@@ -389,19 +394,20 @@ export function MobileV3() {
 /* ───────────────────────── 6. Nasıl çalışır — yol ───────────────────────── */
 
 export function RoadSteps() {
+  const t = useT();
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 80%", "end 60%"] });
   const draw = useSpring(scrollYProgress, { stiffness: 80, damping: 24 });
   const bikeX = useTransform(draw, [0, 1], ["0%", "100%"]);
   const steps = [
-    { n: "01", t: "Bike arrives", d: "Search by plate or phone. Customer and bike are filled in; open the work order." },
-    { n: "02", t: "Work gets done", d: "Add parts and labour, move the job along the board. The rider follows the link." },
-    { n: "03", t: "Handover", d: "PDF report, payment, delivered. The next service date goes into the reminders." },
+    { n: "01", t: t("Bike arrives"), d: t("Search by plate or phone. Customer and bike are filled in; open the work order.") },
+    { n: "02", t: t("Work is done"), d: t("Add parts and labour, move the job along the board. The rider follows the link.") },
+    { n: "03", t: t("Delivery"), d: t("PDF report, payment, delivered. The next service date goes into the reminders.") },
   ];
   return (
     <section id="surec" className="relative py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-5 lg:px-8">
-        <SectionHeading eyebrow="How it works" title={<>From arrival to <span className="text-gradient">handover</span></>} />
+        <SectionHeading eyebrow={t("How it works")} title={<>{rich(t("From arrival to <b>delivery</b>"))}</>} />
         <div ref={ref} className="relative mt-14">
           {/* Yol: kesik orta çizgi kaydırdıkça dolar, üstünde ilerleyen nokta */}
           <div className="relative mx-2 hidden h-3 rounded-full bg-slate-800/80 md:block">

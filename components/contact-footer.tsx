@@ -8,6 +8,8 @@ import { PaymentTrust } from "./payment-trust";
 import { company, filledOr, isFilled, formattedAddress } from "@/lib/company";
 import { submitContactRequest } from "@/lib/contact";
 import { TRIAL_DAYS } from "@/lib/pricing";
+import { m } from "@/lib/i18n";
+import { useT, rich } from "./i18n-provider";
 
 /* --- Contact --- */
 /**
@@ -27,6 +29,7 @@ import { TRIAL_DAYS } from "@/lib/pricing";
  * "iletildi" diye gostermek kabul edilemez.
  */
 export function Contact() {
+  const t = useT();
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [errorMsg, setErrorMsg] = useState('');
   const sent = status === 'sent';
@@ -60,8 +63,8 @@ export function Contact() {
     setStatus('error');
     setErrorMsg(
       result.reason === 'not-configured' && isFilled(company.email)
-        ? result.message + ' Please email us directly at ' + company.email + '.'
-        : result.message
+        ? t(result.message) + ' ' + t('Please email us directly at {email}.', { email: company.email })
+        : t(result.message)
     );
   }
 
@@ -69,13 +72,13 @@ export function Contact() {
     <section id="iletisim" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <SectionHeading
-          eyebrow="Contact"
+          eyebrow={t("Contact")}
           title={
             <>
-              Tell us about <span className="text-gradient">your workshop</span>
+              {rich(t("Tell us about <b>your workshop</b>"))}
             </>
           }
-          subtitle="Send us a few details and we will get back to you within one business day."
+          subtitle={t("Send us a few details and we will get back to you within one business day.")}
         />
 
         <div className="mt-14 grid gap-8 lg:grid-cols-5">
@@ -85,32 +88,32 @@ export function Contact() {
               {sent ? (
                 <div className="flex flex-col items-center gap-3 py-16 text-center">
                   <Send className="h-12 w-12 text-accent" />
-                  <h3 className="font-display text-2xl font-bold text-frost">Message sent</h3>
-                  <p className="text-mist">We will get back to you within one business day.</p>
+                  <h3 className="font-display text-2xl font-bold text-frost">{t("Message sent")}</h3>
+                  <p className="text-mist">{t("We will get back to you within one business day.")}</p>
                 </div>
               ) : (
                 <form className="grid gap-5 sm:grid-cols-2" onSubmit={handleSubmit}>
                   <label className="flex flex-col gap-1.5 text-sm font-medium text-frost">
-                    Full name
-                    <input required name="name" placeholder="Your name"
+                    {t("Full name")}
+                    <input required name="name" placeholder={t("Your name")}
                       className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-frost placeholder:text-mist/50 outline-none transition focus:border-accent/60 focus:ring-2 focus:ring-accent/20" />
                   </label>
                   <label className="flex flex-col gap-1.5 text-sm font-medium text-frost">
-                    Workshop name
-                    <input required name="workshop" placeholder="Your workshop"
+                    {t("Workshop name")}
+                    <input required name="workshop" placeholder={t("Your workshop")}
                       className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-frost placeholder:text-mist/50 outline-none transition focus:border-accent/60 focus:ring-2 focus:ring-accent/20" />
                   </label>
                   {/* Telefon alanı kaldırıldı — iletişim yalnızca e-posta.
                       E-posta bu yüzden ZORUNLU: sunucu ad soyad ve en az
                       bir iletişim kanalı istiyor. */}
                   <label className="flex flex-col gap-1.5 text-sm font-medium text-frost sm:col-span-2">
-                    Email
+                    {t("Email")}
                     <input required type="email" name="email" placeholder="you@workshop.com"
                       className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-frost placeholder:text-mist/50 outline-none transition focus:border-accent/60 focus:ring-2 focus:ring-accent/20" />
                   </label>
                   <label className="flex flex-col gap-1.5 text-sm font-medium text-frost sm:col-span-2">
-                    Message
-                    <textarea name="message" rows={4} placeholder="Tell us briefly about your workshop and what you need."
+                    {t("Message")}
+                    <textarea name="message" rows={4} placeholder={t("Tell us briefly about your workshop and what you need.")}
                       className="resize-none rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-frost placeholder:text-mist/50 outline-none transition focus:border-accent/60 focus:ring-2 focus:ring-accent/20" />
                   </label>
                   <button
@@ -118,7 +121,7 @@ export function Contact() {
                     disabled={status === 'sending'}
                     className="rounded-xl bg-accent px-8 py-3.5 font-semibold text-white transition hover:bg-accent-soft glow-orange disabled:cursor-not-allowed disabled:opacity-60 sm:col-span-2"
                   >
-                    {status === 'sending' ? 'Sending…' : 'Send message'}
+                    {status === 'sending' ? t('Sending…') : t('Send message')}
                   </button>
                   {status === 'error' && (
                     <p role="alert" className="text-sm text-red-300 sm:col-span-2">
@@ -138,8 +141,8 @@ export function Contact() {
               {/* Telefon ve WhatsApp kartları KALDIRILDI — kurumsal
                   iletişim yalnızca e-posta üzerinden yürüyor. */}
               {[
-                { icon: Phone, label: "Call or text · US & Canada", value: company.usPhone, href: company.usPhoneHref },
-                { icon: Mail, label: "Email", value: company.email, href: `mailto:${company.email}` },
+                { icon: Phone, label: t("Call or text · US & Canada"), value: company.usPhone, href: company.usPhoneHref },
+                { icon: Mail, label: t("Email"), value: company.email, href: `mailto:${company.email}` },
               ].filter((c) => isFilled(c.value)).map((c) => (
                 <a key={c.label} href={c.href} className="glass card-hover flex items-center gap-4 rounded-2xl p-5">
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent/12 text-accent">
@@ -164,19 +167,19 @@ export function Contact() {
                   ağır bir kusurdur. */}
               <div className="glass rounded-2xl p-5">
                 <p className="mb-3 text-xs uppercase tracking-widest text-mist">
-                  Seller information
+                  {t("Seller information")}
                 </p>
                 <dl className="space-y-1.5 text-sm">
                   {([
-                    ['Trade name', filledOr(company.legalName, company.brandName)],
-                    ['Tax office / no', isFilled(company.taxNo)
+                    [t('Trade name'), filledOr(company.legalName, company.brandName)],
+                    [t('Tax office / no'), isFilled(company.taxNo)
                       ? [company.taxOffice, company.taxNo].filter(isFilled).join(' / ')
                       : ''],
-                    ['Address', formattedAddress()],
-                    ['Phone (Türkiye)', company.phone],
-                    ['Phone (US & Canada)', company.usPhone],
+                    [t('Address'), formattedAddress()],
+                    [t('Phone (Türkiye)'), company.phone],
+                    [t('Phone (US & Canada)'), company.usPhone],
                     ['KEP', company.kepAddress],
-                    ['Email', company.email],
+                    [t('Email'), company.email],
                   ] as [string, string][])
                     .filter(([, v]) => isFilled(v))
                     .map(([label, value]) => (
@@ -193,8 +196,8 @@ export function Contact() {
                 <div className="grid-bg absolute inset-0" aria-hidden="true" />
                 <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-center">
                   <MapPin className="h-8 w-8 text-accent" />
-                  <p className="font-semibold text-frost">Serving workshops worldwide</p>
-                  <p className="text-xs text-mist">Remote onboarding and support</p>
+                  <p className="font-semibold text-frost">{t("Serving workshops worldwide")}</p>
+                  <p className="text-xs text-mist">{t("Remote onboarding and support")}</p>
                 </div>
               </div>
             </div>
@@ -213,43 +216,44 @@ export function Contact() {
    ölü bağlantıdan daha kötü. */
 const footerCols = [
   {
-    title: "Product",
+    title: m("Product"),
     links: [
-      { label: "Features", href: "/#ozellikler" },
-      { label: "Mobile app", href: "/#mobil" },
-      { label: "The panel", href: "/#panel" },
-      { label: "How it works", href: "/#surec" },
-      { label: "Plans", href: "/#fiyatlar" },
+      { label: m("Features"), href: "/#ozellikler" },
+      { label: m("Mobile app"), href: "/#mobil" },
+      { label: m("The panel"), href: "/#panel" },
+      { label: m("How it works"), href: "/#surec" },
+      { label: m("Plans"), href: "/#fiyatlar" },
     ],
   },
   {
-    title: "Company",
+    title: m("Company"),
     links: [
       /* Hakkımızda TÜRKÇEDİR ve öyle etiketlenir: iyzico incelemesi
          Türkçe bir "Hakkımızda" sayfası arar. Etiketi "About" yapmak
          bağlantıyı İngilizce bir sayfa sanmaya yol açardı. */
-      { label: "Hakkımızda (Turkish)", href: "/hakkimizda" },
-      { label: "Abonelik ve ödeme (Turkish)", href: "/abonelik" },
-      { label: "Contact", href: "/#iletisim" },
-      { label: "FAQ", href: "/#sss" },
-      { label: "Workshop panel login", href: "https://panel.motofull.com.tr" },
+      { label: m("Hakkımızda (Turkish)"), href: "/hakkimizda" },
+      { label: m("Abonelik ve ödeme (Turkish)"), href: "/abonelik" },
+      { label: m("Contact"), href: "/#iletisim" },
+      { label: m("FAQ"), href: "/#sss" },
+      { label: m("Workshop panel login"), href: "https://panel.motofull.com.tr" },
     ],
   },
   {
-    title: "Legal",
+    title: m("Legal"),
     links: [
-      { label: "Privacy notice (KVKK, Turkish)", href: "/kvkk" },
-      { label: "Privacy Policy (EN)", href: "/privacy" },
-      { label: "Terms of use (Turkish)", href: "/kullanim-sartlari" },
-      { label: "Distance sales agreement (Turkish)", href: "/mesafeli-satis" },
-      { label: "Refunds and withdrawal (Turkish)", href: "/iade-ve-cayma" },
-      { label: "Cookie policy (Turkish)", href: "/cerez-politikasi" },
-      { label: "Sub-processors (Turkish)", href: "/alt-isleyiciler" },
+      { label: m("Privacy notice (KVKK, Turkish)"), href: "/kvkk" },
+      { label: m("Privacy Policy (EN)"), href: "/privacy" },
+      { label: m("Terms of use (Turkish)"), href: "/kullanim-sartlari" },
+      { label: m("Distance sales agreement (Turkish)"), href: "/mesafeli-satis" },
+      { label: m("Refunds and withdrawal (Turkish)"), href: "/iade-ve-cayma" },
+      { label: m("Cookie policy (Turkish)"), href: "/cerez-politikasi" },
+      { label: m("Sub-processors (Turkish)"), href: "/alt-isleyiciler" },
     ],
   },
 ];
 
 export function Footer() {
+  const t = useT();
   return (
     <footer className="border-t border-white/5 bg-navy/60">
       <div className="mx-auto max-w-7xl px-5 py-16 lg:px-8">
@@ -257,8 +261,7 @@ export function Footer() {
           <div className="lg:col-span-2">
             <Logo />
             <p className="mt-4 max-w-sm leading-relaxed text-mist">
-              Workshop management software for motorcycle service businesses — customer
-              records, service history and parts in one place.
+              {t("Workshop management software for motorcycle service businesses — customer records, service history and parts in one place.")}
             </p>
             <div className="mt-6 flex gap-3">
               {/* Yalnızca adresi girilmiş hesaplar gösterilir (LinkedIn bilerek yok) */}
@@ -283,13 +286,13 @@ export function Footer() {
             </div>
           </div>
           {footerCols.map((col) => (
-            <nav key={col.title} aria-label={col.title}>
-              <h3 className="mb-4 font-display font-semibold text-frost">{col.title}</h3>
+            <nav key={col.title} aria-label={t(col.title)}>
+              <h3 className="mb-4 font-display font-semibold text-frost">{t(col.title)}</h3>
               <ul className="space-y-2.5">
                 {col.links.map((l) => (
                   <li key={l.label}>
                     <a href={l.href} className="text-sm text-mist transition hover:text-accent-soft">
-                      {l.label}
+                      {t(l.label)}
                     </a>
                   </li>
                 ))}
@@ -313,9 +316,9 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/5 pt-8 sm:flex-row">
           <p className="text-sm text-mist">
-            © {new Date().getFullYear()} {filledOr(company.legalName, company.brandName)}. All rights reserved.
+            © {new Date().getFullYear()} {filledOr(company.legalName, company.brandName)}. {t("All rights reserved.")}
           </p>
-          <p className="text-xs text-mist/60">Built for motorcycle service businesses.</p>
+          <p className="text-xs text-mist/60">{t("Built for motorcycle service businesses.")}</p>
         </div>
       </div>
     </footer>
@@ -324,6 +327,7 @@ export function Footer() {
 
 /* --- Sticky mobile CTA --- */
 export function StickyCTA() {
+  const t = useT();
   const { open } = useDemo();
   return (
     <div className="glass-strong fixed inset-x-0 bottom-0 z-[70] border-t border-white/10 p-3 lg:hidden">
@@ -331,7 +335,7 @@ export function StickyCTA() {
         href={company.panelUrl + '/demo-kayit'}
         className="block w-full rounded-xl bg-accent py-3.5 text-center font-semibold text-white glow-orange"
       >
-        {`Start ${TRIAL_DAYS}-day demo`}
+        {t("Start {n}-day demo", { n: TRIAL_DAYS })}
       </a>
     </div>
   );

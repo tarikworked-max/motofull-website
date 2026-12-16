@@ -8,6 +8,7 @@ import { FAQ, Pricing } from "@/components/social";
 import { Trust } from "@/components/trust";
 import { Contact, Footer, StickyCTA } from "@/components/contact-footer";
 import { ScrollProgress } from "@/components/ui";
+import { AudienceChooser } from "@/components/audience-chooser";
 
 /**
  * PAZAR SUNUCUDA COZULUR.
@@ -30,6 +31,7 @@ export default async function Home() {
 
   return (
     <DemoProvider>
+      <AudienceChooser />
       <ScrollProgress />
       <Navbar />
       <main>

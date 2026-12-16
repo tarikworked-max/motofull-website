@@ -44,7 +44,7 @@ function BrowserFrame({ src, alt, priority = false }: { src: string; alt: string
   );
 }
 
-function Phone({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
+export function Phone({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
   return (
     <div className={`rounded-[2.2rem] border-[6px] border-slate-900 bg-slate-900 shadow-[0_30px_70px_-30px_rgba(15,23,42,0.6)] ${className}`}>
       <Image src={src} alt={alt} width={560} height={1215} className="block h-auto w-full rounded-[1.8rem]" />
@@ -53,7 +53,7 @@ function Phone({ src, alt, className = "" }: { src: string; alt: string; classNa
 }
 
 /* Hız çizgileri: sağdan sola akan ince turuncu izler — motorun hızı. */
-function SpeedLines() {
+export function SpeedLines() {
   const lines = [12, 26, 38, 52, 64, 78, 88];
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">

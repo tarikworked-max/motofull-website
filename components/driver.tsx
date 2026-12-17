@@ -213,7 +213,7 @@ export function DriverDownload() {
           <div className="keep-dark relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#ff7a2f] via-accent to-[#e0520c] px-6 pt-10 text-white shadow-[0_40px_90px_-40px_rgba(255,107,26,0.7)] sm:px-12 sm:pt-14 lg:px-16 lg:py-16">
             <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-white/15 blur-2xl" aria-hidden="true" />
             <div className="pointer-events-none absolute -bottom-32 left-1/3 h-72 w-72 rounded-full bg-black/10 blur-2xl" aria-hidden="true" />
-            <div className="relative grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
+            <div className="relative grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,1fr)_26rem]">
               <div className="text-center lg:text-left">
                 <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-sm font-semibold">
                   <ShieldCheck className="h-4 w-4" /> {t("Free on iPhone and Android")}
@@ -224,17 +224,19 @@ export function DriverDownload() {
                 <p className="mx-auto mt-4 max-w-lg text-base text-white/85 sm:text-lg lg:mx-0">
                   {t("Download MotoFull, sign up and choose “I'm a rider”. Your garage, reminders and the AI assistant are ready in a minute.")}
                 </p>
-                <div className="mt-8 flex flex-col items-center gap-6 lg:flex-row lg:items-center">
+                <div className="mt-8 flex flex-col items-center gap-5 lg:flex-row lg:flex-wrap lg:items-center">
                   <StoreBadges size="lg" />
-                  <div className="hidden items-center gap-3 rounded-2xl bg-white p-2.5 pr-4 text-slate-900 shadow-xl lg:flex">
-                    <Image src="/qr-indir.png" alt="" width={88} height={88} className="h-[88px] w-[88px]" />
-                    <span className="max-w-[9rem] text-xs font-semibold leading-snug">{t("Scan with your phone camera to download")}</span>
+                  {/* Açık temada bg-white/text-slate tersine dönüyor: renkler sabit yazıldı */}
+                  <div className="hidden items-center gap-4 rounded-2xl bg-[#ffffff] p-3 pr-5 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.45)] ring-1 ring-black/5 lg:flex">
+                    <Image src="/qr-indir.png" alt="" width={88} height={88} className="h-[84px] w-[84px] shrink-0" />
+                    <span className="w-[10.5rem] text-[13px] font-semibold leading-snug text-[#0f172a]">{t("Scan with your phone camera to download")}</span>
                   </div>
                 </div>
               </div>
-              <div className="relative mx-auto flex h-[300px] w-full max-w-sm justify-center overflow-hidden sm:h-[380px] lg:h-[420px]">
-                <div className="absolute top-6 w-44 -rotate-6 sm:w-52"><Phone src="/screens/driver/assistant.webp" alt={t("AI assistant, built for bikes")} /></div>
-                <div className="absolute left-1/2 top-0 w-48 translate-x-[-10%] rotate-3 sm:w-56"><Phone src="/screens/driver/home.webp" alt={t("MotoFull Driver home screen with next service and insurance reminder")} /></div>
+              {/* Telefonlar: sabit genişlikte iki kolon, kartın altından taşar (kartın overflow-hidden'ı keser) */}
+              <div className="relative mx-auto flex h-[320px] w-full max-w-[26rem] items-start justify-center gap-4 sm:h-[400px] lg:-mb-16 lg:h-[460px]">
+                <div className="mt-10 w-[44%] shrink-0 -rotate-6"><Phone src="/screens/driver/assistant.webp" alt={t("AI assistant, built for bikes")} /></div>
+                <div className="w-[48%] shrink-0 rotate-3"><Phone src="/screens/driver/home.webp" alt={t("MotoFull Driver home screen with next service and insurance reminder")} /></div>
               </div>
             </div>
           </div>

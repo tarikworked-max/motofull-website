@@ -15,7 +15,7 @@ import {
   Search, Share2, ShieldCheck, Star, Wrench,
 } from "lucide-react";
 import Image from "next/image";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Reveal, SectionHeading } from "./ui";
 import { Phone, SpeedLines } from "./site-v3";
 import { m } from "@/lib/i18n";
@@ -134,6 +134,32 @@ const SHOWCASE = [
   { icon: LifeBuoy, t: m("SOS on the road"), d: m("Nearest towing and repair from map data, one tap to call."), src: "/screens/driver/sos.webp" },
 ];
 
+/* Üzerine gelince gerçek ekran kaydı kaldığı yerden oynar, ayrılınca durur.
+   Dokunmatik cihazda görünür olduğunda kendiliğinden oynar. */
+function LivePhone({ src, alt }: { src: string; alt: string }) {
+  const v = useRef<HTMLVideoElement>(null);
+  const [on, setOn] = useState(false);
+  const name = src.split("/").pop()!.replace(".webp", "");
+  const play = () => { const el = v.current; if (!el) return; el.play().then(() => setOn(true)).catch(() => {}); };
+  const pause = () => { v.current?.pause(); };
+  useEffect(() => {
+    if (!window.matchMedia("(hover: none)").matches || !v.current) return;
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? play() : pause()), { threshold: 0.6 });
+    io.observe(v.current); return () => io.disconnect();
+  }, []);
+  return (
+    <div className="mx-auto w-52 transition-transform duration-300 hover:-translate-y-1" onMouseEnter={play} onMouseLeave={pause}>
+      <div className="relative">
+        <Phone src={src} alt={alt} />
+        <video ref={v} muted loop playsInline preload="metadata" aria-hidden="true"
+          className={`pointer-events-none absolute inset-[6px] h-[calc(100%-12px)] w-[calc(100%-12px)] rounded-[1.8rem] object-cover object-top transition-opacity duration-300 ${on ? "opacity-100" : "opacity-0"}`}>
+          <source src={`/screens/driver/video/${name}.mp4`} type="video/mp4" />
+        </video>
+      </div>
+    </div>
+  );
+}
+
 export function DriverShowcase() {
   const t = useT();
   return (
@@ -148,7 +174,7 @@ export function DriverShowcase() {
           {SHOWCASE.map((s, k) => (
             <Reveal key={s.t} delay={k * 0.08}>
               <div className="flex h-full flex-col">
-                <div className="mx-auto w-52"><Phone src={s.src} alt={`MotoFull Driver — ${t(s.t)}`} /></div>
+                <LivePhone src={s.src} alt={`MotoFull Driver — ${t(s.t)}`} />
                 <div className="mt-6 flex items-center gap-3">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent"><s.icon className="h-[18px] w-[18px]" /></span>
                   <h3 className="font-semibold text-frost">{t(s.t)}</h3>

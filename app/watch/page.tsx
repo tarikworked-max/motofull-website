@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 /** Soğuk maillerdeki video görselinin açtığı sayfa: kısa ürün turu + tek düğme. */
 export const metadata: Metadata = {
   robots: { index: false, follow: true },
-  title: 'MotoFull in 33 seconds',
+  title: 'MotoFull in 51 seconds',
 };
 
 export default function WatchPage() {
@@ -12,13 +12,13 @@ export default function WatchPage() {
       className="min-h-dvh flex flex-col items-center px-5 py-10"
       style={{ background: 'linear-gradient(160deg,#f4f6f9,#fdeee3)', color: '#111827' }}
     >
-      <h1 className="text-2xl font-semibold text-center">MotoFull in 33 seconds</h1>
+      <h1 className="text-2xl font-semibold text-center">MotoFull in 51 seconds</h1>
       <p className="text-center text-sm mt-2 mb-6 max-w-sm" style={{ color: '#4b5563' }}>
-        Work orders, customer tracking links, bike specs and an AI assistant for motorcycle shops.
+        Work orders, service history, customer tracking links and AI fault-code help for motorcycle shops.
       </p>
       <video
-        src="/watch/motofull-film.mp4"
-        poster="/watch/film-poster.jpg"
+        src="/watch/motofull-film-v2.mp4"
+        poster="/watch/film-poster-v2.jpg"
         controls
         playsInline
         preload="metadata"

@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 /** Soğuk maillerdeki video görselinin açtığı sayfa: kısa ürün turu + tek düğme. */
 export const metadata: Metadata = {
   robots: { index: false, follow: true },
-  title: 'MotoFull in 27 seconds',
+  title: 'MotoFull in 33 seconds',
 };
 
 export default function WatchPage() {
@@ -12,17 +12,17 @@ export default function WatchPage() {
       className="min-h-dvh flex flex-col items-center px-5 py-10"
       style={{ background: 'linear-gradient(160deg,#f4f6f9,#fdeee3)', color: '#111827' }}
     >
-      <h1 className="text-2xl font-semibold text-center">MotoFull in 27 seconds</h1>
+      <h1 className="text-2xl font-semibold text-center">MotoFull in 33 seconds</h1>
       <p className="text-center text-sm mt-2 mb-6 max-w-sm" style={{ color: '#4b5563' }}>
-        Open a job, add parts and labor, and send the rider a live tracking link.
+        Work orders, customer tracking links, bike specs and an AI assistant for motorcycle shops.
       </p>
       <video
-        src="/watch/motofull-tour.mp4"
-        poster="/watch/poster.jpg"
+        src="/watch/motofull-film.mp4"
+        poster="/watch/film-poster.jpg"
         controls
         playsInline
         preload="metadata"
-        aria-label="MotoFull product tour, no voiceover, on-screen text in English"
+        aria-label="MotoFull film, English voiceover and on-screen text"
         style={{ height: 'min(68dvh, 720px)', aspectRatio: '9 / 16', maxWidth: '100%', borderRadius: 20, background: '#eef1f4', boxShadow: '0 18px 50px rgba(17,24,39,.16)' }}
       />
       <a

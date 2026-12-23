@@ -117,6 +117,8 @@ export const company = {
    */
   usPhone: '+1 (877) 653-6934',
   usPhoneHref: 'tel:+18776536934',
+  /** Aynı numara, WhatsApp Business uygulaması (2026-12-23). Her ülkeden yazılabilir. İlk mesaj müşteriden gelir. */
+  whatsappHref: 'https://wa.me/18776536934',
 
   /**
    * KEP (Kayıtlı Elektronik Posta) adresi.

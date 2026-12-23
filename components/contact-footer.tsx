@@ -11,6 +11,33 @@ import { TRIAL_DAYS } from "@/lib/pricing";
 import { m } from "@/lib/i18n";
 import { useT, rich } from "./i18n-provider";
 
+/* --- WhatsApp --- */
+function WhatsAppIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.16-1.5A9.93 9.93 0 1 0 12.04 2Zm0 18.13a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.06.89.9-2.98-.2-.31a8.22 8.22 0 1 1 6.84 3.72Zm4.52-6.16c-.25-.12-1.47-.72-1.7-.8-.22-.09-.39-.13-.55.12-.17.25-.64.8-.78.97-.15.17-.29.19-.54.06a6.8 6.8 0 0 1-3.37-2.94c-.25-.44.26-.4.73-1.35.08-.17.04-.31-.02-.44-.06-.12-.55-1.34-.76-1.83-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.66.31c-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74 1.58.68 2.2.74 2.99.62.48-.07 1.47-.6 1.68-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.29Z" />
+    </svg>
+  );
+}
+
+function useWhatsAppHref() {
+  const t = useT();
+  return `${company.whatsappHref}?text=${encodeURIComponent(t("Hi MotoFull, I have a question about my motorcycle workshop."))}`;
+}
+
+/** Sabit düğme: mobilde alttaki demo şeridinin üstünde durur. */
+export function WhatsAppButton() {
+  const t = useT();
+  const href = useWhatsAppHref();
+  const label = t("Message us on WhatsApp");
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}
+      className="fixed bottom-24 right-4 z-[65] flex h-14 w-14 items-center justify-center rounded-full bg-[#128c4b] shadow-lg transition hover:bg-[#0f7a41] lg:bottom-6 lg:right-6">
+      <WhatsAppIcon className="h-7 w-7 text-[#ffffff]" />
+    </a>
+  );
+}
+
 /* --- Contact --- */
 /**
  * Contact
@@ -30,6 +57,7 @@ import { useT, rich } from "./i18n-provider";
  */
 export function Contact() {
   const t = useT();
+  const whatsappHref = useWhatsAppHref();
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [errorMsg, setErrorMsg] = useState('');
   const sent = status === 'sent';
@@ -138,13 +166,12 @@ export function Contact() {
             <div className="flex h-full flex-col gap-4">
               {/* Doldurulmamis iletisim kanali GOSTERILMEZ; ziyaretciye
                   "TODO: ..." yazmaktansa hic gostermemek dogrudur. */}
-              {/* Telefon ve WhatsApp kartları KALDIRILDI — kurumsal
-                  iletişim yalnızca e-posta üzerinden yürüyor. */}
               {[
+                { icon: WhatsAppIcon, label: "WhatsApp", value: t("Message us on WhatsApp"), href: whatsappHref },
                 { icon: Phone, label: t("Call or text · US & Canada"), value: company.usPhone, href: company.usPhoneHref },
                 { icon: Mail, label: t("Email"), value: company.email, href: `mailto:${company.email}` },
               ].filter((c) => isFilled(c.value)).map((c) => (
-                <a key={c.label} href={c.href} className="glass card-hover flex items-center gap-4 rounded-2xl p-5">
+                <a key={c.label} href={c.href} {...(c.href.startsWith("https") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="glass card-hover flex items-center gap-4 rounded-2xl p-5">
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent/12 text-accent">
                     <c.icon className="h-5 w-5" />
                   </span>

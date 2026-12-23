@@ -16,7 +16,7 @@ import { Navbar } from "@/components/navbar";
 import { Audience, FeatureGridV3, HeroV3, MobileV3, ProductTourV3, RoadSteps } from "@/components/site-v3";
 import { FAQ, Pricing } from "@/components/social";
 import { Trust } from "@/components/trust";
-import { Contact, Footer, StickyCTA } from "@/components/contact-footer";
+import { Contact, Footer, StickyCTA, WhatsAppButton } from "@/components/contact-footer";
 import { ScrollProgress } from "@/components/ui";
 import { AudienceChooser } from "@/components/audience-chooser";
 
@@ -58,6 +58,7 @@ export default async function Home() {
         <Contact />
       </main>
       <Footer />
+      <WhatsAppButton />
       <StickyCTA />
     </DemoProvider>
   );

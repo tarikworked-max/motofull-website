@@ -46,7 +46,8 @@ export default function CookieEnPage() {
           <strong>we do not store raw IP addresses</strong>: the IP is mixed with
           a value that changes daily and turned into an irreversible hash. This
           lets us count unique visitors without being able to follow anyone
-          across days.
+          across days. For each page view we record the page, the site or ad
+          you came from, device type, country, language and time zone.
         </p>
       </Section>
 
@@ -123,10 +124,13 @@ export default function CookieEnPage() {
           for them.
         </p>
         <p>
-          Because the <code>mf-sid</code> item used for visit statistics is not
-          necessary, the marketing site shows a notice banner, and if you decline,
-          no visit measurement takes place. Declining does not affect how the site
-          works.
+          The <code>mf-sid</code> item used for visit statistics is not
+          necessary, so on the marketing site it is stored only if you click
+          &ldquo;Accept&rdquo;. Until you choose, page views are counted on our server
+          without storing anything in your browser. If you choose &ldquo;Only
+          necessary&rdquo;, our server no longer counts your visits; only the
+          cookieless Vercel page count described above remains. Your choice does
+          not affect how the site works.
         </p>
       </Section>
 

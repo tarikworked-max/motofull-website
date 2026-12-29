@@ -41,6 +41,10 @@ export default function CookiePage() {
           <strong>ham IP adresini saklamıyoruz</strong>: IP, günlük değişen bir
           değerle karıştırılıp geri döndürülemez bir özete çevriliyor. Böylece tekil
           ziyaretçi sayabiliyoruz ama kimseyi günler boyunca izleyemiyoruz.
+          Her sayfa görüntülemede sayfayı, geldiğiniz siteyi veya reklamı, cihaz
+          türünü, ülkeyi, dili ve saat dilimini kaydediyoruz. Ayrıca barındırma
+          sağlayıcımız Vercel, çerez kullanmadan ve IP adresi saklamadan sayfa
+          görüntülemelerini sayar.
         </p>
       </Section>
 
@@ -117,9 +121,11 @@ export default function CookiePage() {
         </p>
         <p>
           Ziyaret istatistiği için kullanılan <code>mf-sid</code> kalemi zorunlu
-          olmadığından, tanıtım sitesinde bir bilgilendirme bandı gösterilir ve
-          reddetmeniz hâlinde ziyaret ölçümü yapılmaz. Reddetmeniz sitenin
-          çalışmasını etkilemez.
+          olmadığından, tanıtım sitesinde yalnızca &ldquo;Kabul et&rdquo; derseniz
+          saklanır. Seçim yapana kadar sayfa görüntülemeleri, tarayıcınıza hiçbir
+          şey yazılmadan sunucumuzda sayılır. &ldquo;Yalnız zorunlu&rdquo; derseniz
+          sunucumuz ziyaretlerinizi artık saymaz; yalnızca Vercel&apos;in çerezsiz
+          sayfa sayımı kalır. Seçiminiz sitenin çalışmasını etkilemez.
         </p>
       </Section>
 

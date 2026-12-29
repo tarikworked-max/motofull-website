@@ -6,6 +6,7 @@ import { Inter, Space_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { StorageNotice } from "@/components/storage-notice";
 import { GoogleAnalytics } from "@/components/google-analytics";
+import { VisitTracker } from "@/components/visit-tracker";
 import { themeBootScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -90,6 +91,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </I18nProvider>
         <Analytics />
         <GoogleAnalytics />
+        <VisitTracker />
       </body>
     </html>
   );

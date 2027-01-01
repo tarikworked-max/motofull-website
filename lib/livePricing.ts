@@ -21,7 +21,7 @@
  *     sunucuda çözülür. İletilmezse herkes Avrupa fiyatını görürdü.
  */
 import type { Currency, Market } from './pricing';
-import { PLANS, MARKET_CURRENCY, TRIAL_DAYS } from './pricing';
+import { PLANS, MARKET_CURRENCY, TRIAL_DAYS, EAST_EU_PRO } from './pricing';
 
 /** Sunucudan gelen tek paketin fiyat bilgisi. */
 export interface LivePlanPrice {
@@ -74,7 +74,9 @@ function fallback(market: Market): LivePricing {
   const byPlan: Record<string, LivePlanPrice> = {};
 
   for (const p of PLANS) {
-    const price = p.price ? p.price[currency] : null;
+    const price = p.price
+      ? (market === 'EE' && p.id === 'pro' ? EAST_EU_PRO : p.price[currency])
+      : null;
     byPlan[p.id] = {
       id: p.id,
       amount: price ? price.monthly : null,
@@ -108,9 +110,12 @@ export async function getLivePricing(market: Market, country?: string | null): P
   const timer = setTimeout(() => controller.abort(), 3000);
 
   try {
-    const res = await fetch(`${apiUrl.replace(/\/$/, '')}/api/public/pricing`, {
+    /* Ulke ADRESTE gider: backend istemcinin gonderdigi cografi basliga
+       guvenmez, `?country=` ise yalnizca GOSTERIM icindir. Odeme anindaki
+       fiyat panelde alicinin kendi IP'sinden yeniden cozulur. */
+    const query = country && /^[A-Za-z]{2}$/.test(country) ? `?country=${country.toUpperCase()}` : '';
+    const res = await fetch(`${apiUrl.replace(/\/$/, '')}/api/public/pricing${query}`, {
       signal: controller.signal,
-      headers: country ? { 'x-vercel-ip-country': country } : {},
       /* 60 saniye önbellek: fiyat dakikada bir değişen bir veri değil,
          ama kampanya bittiğinde sayfanın günlerce bayat kalmaması gerek. */
       next: { revalidate: 60 },

@@ -49,13 +49,22 @@ export const CURRENCY_META: Record<Currency, { symbol: string; locale: string; s
 export const HIDE_PUBLIC_PRICES = false;
 
 /** Pazar — fiyat bu ikisine gore degisir. */
-export type Market = 'EU' | 'US' | 'TR' | 'UK';
+export type Market = 'EU' | 'EE' | 'US' | 'TR' | 'UK';
 
 /** Pazar -> para birimi. backend/src/utils/pricing.js ile AYNI olmalidir. */
-export const MARKET_CURRENCY: Record<Market, Currency> = { EU: 'EUR', US: 'USD', TR: 'TRY', UK: 'GBP' };
+export const MARKET_CURRENCY: Record<Market, Currency> = { EU: 'EUR', EE: 'EUR', US: 'USD', TR: 'TRY', UK: 'GBP' };
 
 /** Birlesik Krallik ve bagli bolgeler — GBP. backend UK_MARKET_COUNTRIES ile AYNI. Irlanda EUR kalir. */
 const UK_MARKET_COUNTRIES = new Set(['GB', 'GG', 'IM', 'JE', 'GI']);
+
+/** Bati Avrupa'nin buyuk ulkeleri — tam Avrupa fiyati. backend WEST_EU_COUNTRIES ile AYNI.
+    Avrupa listesinde olup burada olmayan ulke 'EE' (Balkanlar + kucuk ulkeler). */
+const WEST_EU_COUNTRIES = new Set([
+  'DE', 'FR', 'IT', 'ES', 'NL', 'BE', 'AT', 'CH', 'IE', 'SE', 'NO', 'DK', 'FI',
+]);
+
+/** 'EE' pazarinin yedek Pro fiyati (EUR). Canli fiyat varsa o gecerlidir. */
+export const EAST_EU_PRO: PlanPrice = { monthly: 49, yearly: 490 };
 
 /**
  * Avrupa pazari sayilan ulkeler (ISO 3166-1 alpha-2).
@@ -105,7 +114,8 @@ export function marketFromCountry(country?: string | null): Market {
   const code = country.toUpperCase();
   if (code === 'TR') return 'TR';
   if (UK_MARKET_COUNTRIES.has(code)) return 'UK';
-  return EU_MARKET_COUNTRIES.has(code) ? 'EU' : 'US';
+  if (WEST_EU_COUNTRIES.has(code)) return 'EU';
+  return EU_MARKET_COUNTRIES.has(code) ? 'EE' : 'US';
 }
 
 export const PLANS: Plan[] = [
@@ -152,10 +162,10 @@ export const PLANS: Plan[] = [
      */
     price: {
       TRY: { monthly: 3499, yearly: 34990 },
-      // 23 Kas 2026: USD/EUR 79 aylik, 799 yillik (panel + iyzico planlari ile AYNI); canli fiyat yoksa yedek
-      EUR: { monthly: 79, yearly: 799 },
+      // 1 Oca 2027: panel fiyatlariyla AYNI; canli fiyat yoksa yedek. EUR = Bati Avrupa (EE: EAST_EU_PRO)
+      EUR: { monthly: 69, yearly: 690 },
       USD: { monthly: 79, yearly: 799 },
-      GBP: { monthly: 109, yearly: 1090 },
+      GBP: { monthly: 69, yearly: 690 },
     },
     features: [
       m('Unlimited customers, work orders and users'),

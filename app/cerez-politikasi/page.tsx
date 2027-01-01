@@ -28,13 +28,17 @@ export default function CookiePage() {
           verilerini temizleyin.
         </p>
         <p>
-          Panelin demo kayıt sayfası, Facebook ve Instagram reklamlarımızdan
+          Panelin demo kayıt sayfası, Facebook, Instagram ve Google reklamlarımızdan
           hangisinin kayıt getirdiğini ölçmek için <strong>Meta Pikseli</strong>{' '}
-          (Meta Platforms Ireland Ltd.) önerir. Piksel <strong>yalnızca o sayfada
-          &ldquo;İzin ver&rdquo;e tıklarsanız yüklenir</strong>; reddederseniz Meta&apos;ya
-          hiçbir veri gitmez. Seçiminiz <code>motofull_ad_consent</code> olarak
+          (Meta Platforms Ireland Ltd.) ve <strong>Google Ads etiketini</strong>{' '}
+          (Google Ireland Ltd.) önerir. Bunlar <strong>yalnızca o sayfada
+          &ldquo;İzin ver&rdquo;e tıklarsanız yüklenir</strong>; reddederseniz
+          yüklenmez. Google Ads etiketinde reklam kişiselleştirme kapalıdır. Google
+          reklamından geldiyseniz adresteki tıklama numarası bağlantıyla kayıt
+          sayfasına taşınır, bu sitede saklanmaz. Seçiminiz
+          {' '}<code>motofull_ad_consent_v2</code> olarak
           saklanır; değiştirmek için panel.motofull.com.tr site verilerini
-          temizlemeniz yeterlidir. Panelin içinde piksel kullanılmaz.
+          temizlemeniz yeterlidir. Panelin içinde bu araçlar yüklenmez.
         </p>
         <p>
           Ziyaret istatistiklerini kendi sunucumuzda tutuyoruz ve bunu yaparken{' '}
@@ -83,15 +87,21 @@ export default function CookiePage() {
               'Sekme kapanana kadar',
             ],
             [
-              <code key="p">motofull_ad_consent</code>,
+              <code key="p">motofull_ad_consent_v2</code>,
               'localStorage',
-              'Demo kayıt sayfasında Meta Pikseline izin verip vermediğinizi hatırlar',
+              'Demo kayıt sayfasında Meta Pikseline ve Google Ads etiketine izin verip vermediğinizi hatırlar',
               'Siz temizleyene kadar',
             ],
             [
               <code key="f">_fbp</code>,
               'Çerez (Meta)',
               'Reklamdan gelen kayıtları ölçmek için Meta Pikseli tarafından konur. Yalnızca “İzin ver” dediyseniz oluşur.',
+              '90 gün',
+            ],
+            [
+              <code key="gcl">_gcl_*</code>,
+              'Çerez (Google)',
+              'Reklamdan gelen kayıtları ölçmek için Google Ads etiketi tarafından konur. Yalnızca “İzin ver” dediyseniz oluşur.',
               '90 gün',
             ],
             [

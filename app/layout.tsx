@@ -7,6 +7,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { StorageNotice } from "@/components/storage-notice";
 import { GoogleAnalytics } from "@/components/google-analytics";
 import { VisitTracker } from "@/components/visit-tracker";
+import { AdClickHandoff } from "@/components/ad-click-handoff";
 import { themeBootScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -92,6 +93,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Analytics />
         <GoogleAnalytics />
         <VisitTracker />
+        <AdClickHandoff />
       </body>
     </html>
   );

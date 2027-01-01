@@ -34,12 +34,16 @@ export default function CookieEnPage() {
         </p>
         <p>
           The panel&apos;s demo sign-up page offers the <strong>Meta Pixel</strong>{' '}
-          (Meta Platforms Ireland Ltd.), which tells us which of our Facebook and
-          Instagram ads led to a sign-up. It is <strong>only loaded if you click
-          &ldquo;Allow&rdquo;</strong> on that page; if you decline, nothing is sent to
-          Meta. Your choice is stored as <code>motofull_ad_consent</code>. To
+          (Meta Platforms Ireland Ltd.) and the <strong>Google Ads tag</strong>{' '}
+          (Google Ireland Ltd.), which tell us which of our Facebook, Instagram and
+          Google ads led to a sign-up. They are <strong>only loaded if you click
+          &ldquo;Allow&rdquo;</strong> on that page; if you decline, these tools
+          are not loaded. Ad personalisation is turned off in the Google Ads tag. If you
+          came from a Google ad, the click number in the address is passed on to
+          the sign-up page in the link; this site does not store it. Your choice is
+          stored as <code>motofull_ad_consent_v2</code>. To
           change it, clear site data for panel.motofull.com.tr and the question
-          will appear again. Inside the panel itself no pixel is used.
+          will appear again. Inside the panel itself these tools are not loaded.
         </p>
         <p>
           We keep visit statistics on our own server, and{' '}
@@ -86,15 +90,21 @@ export default function CookieEnPage() {
               'Until the tab is closed',
             ],
             [
-              <code key="p">motofull_ad_consent</code>,
+              <code key="p">motofull_ad_consent_v2</code>,
               'localStorage',
-              'Remembers whether you allowed or declined the Meta Pixel on the demo sign-up page',
+              'Remembers whether you allowed or declined the Meta Pixel and the Google Ads tag on the demo sign-up page',
               'Until you clear it',
             ],
             [
               <code key="f">_fbp</code>,
               'Cookie (Meta)',
               'Set by the Meta Pixel to measure ad sign-ups. Only exists if you clicked “Allow”.',
+              '90 days',
+            ],
+            [
+              <code key="gcl">_gcl_*</code>,
+              'Cookie (Google)',
+              'Set by the Google Ads tag to measure ad sign-ups. Only exists if you clicked “Allow”.',
               '90 days',
             ],
             [

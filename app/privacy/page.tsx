@@ -65,6 +65,13 @@ export default function PrivacyPage() {
           tip email has an unsubscribe link.
         </p>
         <p>
+          <strong>Ride routes:</strong> in the rider app, your route is recorded only
+          after you tap Start ride, and until you pause or finish it. The route line
+          stays on your phone; only a summary (distance, time and speed) is saved to
+          your account. Map images are loaded from OpenFreeMap. Nearby workshop and
+          emergency searches use your location for that search only.
+        </p>
+        <p>
           <strong>Voice dictation:</strong> in the mobile app, dictation uses your
           phone&apos;s built-in speech recognition service (Apple or Google). MotoFull
           never receives the audio, only the resulting text.

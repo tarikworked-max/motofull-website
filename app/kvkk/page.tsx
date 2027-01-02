@@ -82,7 +82,7 @@ export default function KvkkPage() {
             ['Teknik/araç verisi', 'OBD arıza kodları, sensör okumaları'],
             [
               'Konum ve hareket',
-              'Yalnızca müşteri portalında sürüş takibini kendiniz başlatırsanız: hız, mesafe, süre ve yatış açısı ÖZETİ. Rota noktaları saklanmaz.',
+              'Yalnızca sürüş kaydını kendiniz başlatırsanız: hız, mesafe ve süre ÖZETİ hesabınıza kaydedilir. Haritadaki rota çizgisi yalnızca telefonunuzda durur, sunucularımıza gönderilmez. Harita görüntüsü OpenFreeMap'ten yüklenir; yakındaki servis ve acil yardım aramasında konumunuz yalnızca o arama için kullanılır.',
             ],
             ['Görsel', 'Servise ilettiğiniz belge veya hasar fotoğrafları'],
             ['Pazarlama/işlem', 'Demo ve iletişim talepleri'],
